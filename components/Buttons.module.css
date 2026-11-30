@@ -34,13 +34,19 @@
   translate: 5px 0;
 }
 
+/* The booking button. Hover pours ink in from the side the pointer enters
+   (BookingButtonMotion sets --fx / --fy), and on a mouse or trackpad the button
+   leans toward the pointer: that script moves `translate`, while `transform` keeps
+   the lift and the press, so the two never fight. */
 .seedBtn {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   height: 56px;
   padding: 0 24px 0 28px;
+  overflow: hidden;
   border: 2px solid var(--ink-deep);
   border-radius: 999px 999px 999px 26px;
   background: var(--brand-orange);
@@ -54,12 +60,66 @@
   text-shadow: none;
   transition:
     transform 0.09s ease,
-    box-shadow 0.09s ease;
+    box-shadow 0.09s ease,
+    color 0.26s var(--ease-out),
+    translate 0.65s var(--ease-out);
+}
+
+/* The label leans a little further than the button, then springs back with it. */
+.seedBtn .roll {
+  transition: translate 0.65s var(--ease-out);
+}
+
+/* A soft spring for the magnet's return. Kept out of a custom property: a var() value
+   always wins at parse time, so a browser without linear() would lose every transition.
+   Inside @supports, browsers without it keep the ease-out above. */
+@supports (transition-timing-function: linear(0, 1)) {
+  .seedBtn {
+    transition:
+      transform 0.09s ease,
+      box-shadow 0.09s ease,
+      color 0.26s var(--ease-out),
+      translate 0.65s linear(0, 0.12 5%, 0.42 12%, 0.75 21%, 0.97 31%, 1.05 40%, 1.04 50%, 1.01 62%, 1);
+  }
+
+  .seedBtn .roll {
+    transition: translate 0.65s linear(0, 0.12 5%, 0.42 12%, 0.75 21%, 0.97 31%, 1.05 40%, 1.04 50%, 1.01 62%, 1);
+  }
+}
+
+/* The ink (plum): a circle centred on the pointer's way in (or out), big enough to cover
+   the button from any edge. */
+.seedBtn::before {
+  content: "";
+  position: absolute;
+  top: var(--fy, 50%);
+  left: var(--fx, 50%);
+  z-index: -1;
+  width: 240%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-plum);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.52s var(--ease-out);
+  pointer-events: none;
 }
 
 .seedBtn:hover {
   transform: translateY(-2px);
   box-shadow: 0 7px 0 var(--ink-deep);
+  color: var(--brand-cream);
+}
+
+.seedBtn:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* While the pointer is in the field, follow it quickly. */
+.seedBtn[data-magnet],
+.seedBtn[data-magnet] .roll {
+  transition-property: transform, box-shadow, color, translate;
+  transition-duration: 0.09s, 0.09s, 0.26s, 0.16s;
+  transition-timing-function: ease, ease, var(--ease-out), var(--ease-out);
 }
 
 .seedBtn:active {
@@ -160,6 +220,14 @@
     translate: none;
   }
 
+  .seedBtn:hover {
+    color: var(--ink-deep);
+  }
+
+  .seedBtn:hover::before {
+    transform: translate(-50%, -50%) scale(0);
+  }
+
   .seedBtn:hover .rollInner,
   .fleshBtn:hover .rollInner {
     transform: none;
@@ -181,5 +249,16 @@
   .fleshBtn,
   .fleshBtn::before {
     transition-duration: 1ms;
+  }
+
+  /* The ink fades in place instead of spreading; the script leaves the magnet off. */
+  .seedBtn::before {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+    transition: opacity 0.15s linear;
+  }
+
+  .seedBtn:hover::before {
+    opacity: 1;
   }
 }

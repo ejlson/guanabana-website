@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gloock, Lilita_One, Source_Sans_3 } from "next/font/google";
+import { BookingButtonMotion } from "@/components/BookingButtonMotion";
 import { PageTransition } from "@/components/PageTransition";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { restaurantJsonLd } from "@/lib/seo";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <PageTransition>{children}</PageTransition>
         <SmoothScroll />
+        <BookingButtonMotion />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd()).replace(/</g, "\\u003c") }}
