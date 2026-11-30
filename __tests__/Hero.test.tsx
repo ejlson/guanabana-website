@@ -29,7 +29,7 @@ describe("Hero", () => {
   it("labels the navigation and the home link", () => {
     render(<Hero />);
     const nav = screen.getByRole("navigation", { name: "Main" });
-    for (const label of ["Menu", "Christmas", "Blog", "Gallery", "Visit"]) {
+    for (const label of ["Menu", "Christmas", "Blog", "Gallery", "Contact us"]) {
       expect(within(nav).getByRole("link", { name: label })).toBeInTheDocument();
     }
     expect(within(nav).getByRole("link", { name: "Guanabana home" })).toHaveAttribute("href", "/");
@@ -81,7 +81,7 @@ describe("Hero", () => {
     }
     const links = within(nav).getAllByRole("link");
     const names = links.slice(0, -1).map((a) => a.getAttribute("aria-label") ?? a.textContent?.trim());
-    expect(names).toEqual(["Menu", "Christmas", "Blog", "Guanabana home", "Gallery", "Visit"]);
+    expect(names).toEqual(["Menu", "Christmas", "Blog", "Guanabana home", "Gallery", "Contact us"]);
     expect(links.at(-1)).toHaveAccessibleName("Book a table");
   });
 

@@ -4,7 +4,7 @@ import s from "./not-found.module.css";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
 
-/* Until the menu, blog, gallery and visit pages are built, their links land here. */
+/* Until the menu, blog, gallery and contact pages are built, their links land here. */
 export default function NotFound() {
   return (
     <main id="main" className={s.page}>

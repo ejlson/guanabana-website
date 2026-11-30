@@ -1,0 +1,607 @@
+/* The contact page: the "Visit · get in touch, party form, hours and map (D)" board on the
+   design canvas (1440 wide). Cream page; title with a leaf sprig; arched photo beside
+   the ways to reach us; the party card on the palm-frond print; address, hours and map. */
+
+.page {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--brand-cream);
+  color: var(--ink-deep);
+  --muted: #5a5450;
+  --rule: rgba(78, 99, 52, 0.3);
+  /* The drawn map: the cream ground darkened with sage, parks in sage, roads in cream. */
+  --map-ground: color-mix(in srgb, var(--brand-cream) 82%, var(--brand-sage));
+  --map-park: color-mix(in srgb, var(--brand-cream) 45%, var(--brand-sage));
+  --map-road: var(--brand-cream);
+}
+
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 6.9vw, 100px) 100px;
+}
+
+.main a:focus-visible,
+.main button:focus-visible,
+.main input:focus-visible,
+.main textarea:focus-visible {
+  outline: 3px solid var(--brand-plum);
+  outline-offset: 4px;
+}
+
+/* A small spaced capital label in plum: "Ways to reach us", "Find us". */
+.kicker {
+  margin: 0;
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-plum);
+}
+
+.leaf {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+/* ---- Title ---- */
+
+.head {
+  margin-bottom: 56px;
+}
+
+.title {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(56px, 7.6vw, 110px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--brand-leaf);
+}
+
+.titleSprig {
+  position: absolute;
+  left: calc(100% + 0.25em);
+  bottom: 0.3em;
+  width: 1.7em;
+  height: 1.1em;
+}
+
+.sub {
+  margin: 14px 0 0;
+  font-size: 18px;
+  color: var(--ink-deep);
+}
+
+/* ---- Arch and the ways to reach us ---- */
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.archWrap {
+  position: relative;
+  margin: 0;
+  width: min(100%, 460px);
+}
+
+.arch {
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  aspect-ratio: 4 / 5;
+}
+
+.arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archLeaves {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0;
+}
+
+.rows {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+/* A small label on the left; the number, address or button with its note on the right. */
+.row {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rowLabel {
+  margin: 0;
+  font-family: var(--font-text), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-deep);
+}
+
+.rowValue {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0% 1px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.rowValue:hover {
+  background-size: 100% 1px;
+}
+
+.rowNote {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---- The party card ---- */
+
+.party {
+  margin-top: 110px;
+  padding: clamp(56px, 6vw, 80px) 20px;
+  border-radius: 24px;
+  background: url("/brand/palm-fronds-salmon.svg") center / cover;
+}
+
+.card {
+  position: relative;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 52px 48px 44px;
+  background: var(--brand-cream);
+  box-shadow: 0 16px 40px rgba(31, 26, 24, 0.18);
+}
+
+/* Vine strips along the top and bottom edges of the card. */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: url("/brand/vine-border-strip.svg") repeat-x left center / auto 100%;
+}
+
+.card::before {
+  top: 0;
+}
+
+.card::after {
+  bottom: 0;
+}
+
+.cardSeal {
+  position: absolute;
+  z-index: 1;
+  right: -22px;
+  top: -24px;
+  width: 64px;
+  height: auto;
+  transform: rotate(-8deg);
+}
+
+.partyTitle {
+  margin: 8px 0 8px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 3.4vw, 48px);
+  line-height: 1.05;
+  color: var(--brand-leaf);
+}
+
+.q {
+  font-style: italic;
+  color: var(--brand-plum);
+}
+
+.partyLede {
+  margin: 0 0 30px;
+  font-size: 15px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 32px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fieldWide,
+.formFoot,
+.sent {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-family: var(--font-poster), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-plum);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 2px solid var(--ink-deep);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-deep);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 19px;
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  font-style: italic;
+  color: #8a827c;
+  opacity: 1;
+}
+
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 4px;
+}
+
+/* The flesh button with an ink ring, for the cream card: ink rises inside on hover. */
+.send {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-deep);
+  box-shadow: inset 0 0 0 2px var(--ink-deep);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.42s var(--ease-out);
+}
+
+.send::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink-deep);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.42s var(--ease-out);
+}
+
+.send:hover {
+  color: var(--brand-cream);
+}
+
+.send:hover::before {
+  transform: scaleY(1);
+}
+
+.send:active {
+  transform: scale(0.97);
+}
+
+.orCall {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.orCall a {
+  color: var(--ink-deep);
+  font-weight: 600;
+}
+
+.sent {
+  margin: 0;
+  font-size: 15px;
+}
+
+.sent:empty {
+  display: none;
+}
+
+/* ---- Find us, hours and the map ---- */
+
+.find {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+  margin-top: 90px;
+}
+
+.address {
+  margin: 12px 0 10px;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: normal;
+  font-size: clamp(24px, 2.1vw, 30px);
+  line-height: 1.15;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target-min);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 100% 2px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.textLink svg {
+  rotate: 90deg;
+  width: 9px;
+  height: auto;
+}
+
+.textLink:hover {
+  background-size: 0% 2px;
+  background-position: 100% calc(50% + 0.8em);
+}
+
+.stations {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.stations li + li {
+  margin-top: 4px;
+}
+
+.hours {
+  margin: 10px 0 0;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.hoursRow dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoursRow[data-today] {
+  font-weight: 700;
+  color: var(--brand-leaf);
+}
+
+.todayChip {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 9px 2px;
+  border-radius: 999px;
+  background: var(--brand-leaf);
+  color: var(--brand-cream);
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.map {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 999px 999px 18px 18px;
+}
+
+.mapArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mapRoad {
+  font-family: var(--font-poster), sans-serif;
+  font-size: 6.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.pinTag {
+  position: absolute;
+  left: 62%;
+  top: 54%;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--ink-deep);
+  color: var(--brand-cream);
+  font-family: var(--font-poster), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.mapLink {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--target-min);
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--brand-cream);
+  box-shadow: 0 2px 8px rgba(31, 26, 24, 0.15);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.mapLink:hover {
+  background: var(--ink-deep);
+  color: var(--brand-cream);
+}
+
+/* ---- Smaller screens ---- */
+
+@media (max-width: 1100px) {
+  .find {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .map {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+
+  .archWrap {
+    margin: 0 auto;
+    width: min(80%, 400px);
+  }
+}
+
+@media (max-width: 700px) {
+  .head {
+    margin-bottom: 40px;
+  }
+
+  .titleSprig {
+    left: auto;
+    right: -0.2em;
+    bottom: 1em;
+    width: 1.2em;
+    height: 0.8em;
+  }
+
+  .sub {
+    font-size: 17px;
+  }
+
+  /* On a phone the label sits over the value. */
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .rowValue {
+    font-size: 18px;
+  }
+
+  .party {
+    margin: 80px calc(-1 * clamp(20px, 6.9vw, 100px)) 0;
+    padding: 56px 16px;
+    border-radius: 0;
+  }
+
+  .card {
+    padding: 40px 22px 34px;
+  }
+
+  .cardSeal {
+    right: -6px;
+    width: 52px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .find {
+    grid-template-columns: 1fr;
+    margin-top: 64px;
+  }
+
+  .map {
+    aspect-ratio: 1;
+    border-radius: 999px 999px 18px 18px;
+  }
+}
+
+@media (hover: none) {
+  .textLink:hover {
+    background-size: 100% 2px;
+  }
+
+  .send:hover {
+    color: var(--ink-deep);
+  }
+
+  .send:hover::before {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowValue,
+  .textLink,
+  .send,
+  .send::before {
+    transition-duration: 1ms;
+  }
+}

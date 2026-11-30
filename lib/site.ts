@@ -65,7 +65,7 @@ export const NAV_LEFT = [
 ] as const;
 export const NAV_RIGHT = [
   { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Visit" },
+  { href: "/contact", label: "Contact us" },
 ] as const;
 
 export const NAV = [
@@ -73,5 +73,5 @@ export const NAV = [
   { href: "/christmas", label: "Christmas" },
   { href: "/blog", label: "Blog" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact us" },
 ] as const;
