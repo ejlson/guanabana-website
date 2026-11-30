@@ -1,0 +1,185 @@
+/* Buttons from the design system, shared by every page.
+   "seed" books a table (orange is reserved for booking), "flesh" is secondary,
+   "roll" is the text that rolls up to a copy of itself on hover. */
+
+.roll {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.rollInner {
+  display: block;
+  transition: transform 0.42s var(--ease-out);
+}
+
+.rollInner > span {
+  display: block;
+}
+
+.seedBtn:hover .rollInner,
+.fleshBtn:hover .rollInner {
+  transform: translateY(-50%);
+}
+
+.seed {
+  rotate: 90deg;
+  transition: translate 0.32s var(--ease-out);
+}
+
+.seedBtn:hover .seed {
+  translate: 5px 0;
+}
+
+.seedBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 24px 0 28px;
+  border: 2px solid var(--ink-deep);
+  border-radius: 999px 999px 999px 26px;
+  background: var(--brand-orange);
+  color: var(--ink-deep);
+  box-shadow: 0 5px 0 var(--ink-deep);
+  font-family: var(--font-poster), sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: none;
+  transition:
+    transform 0.09s ease,
+    box-shadow 0.09s ease;
+}
+
+.seedBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--ink-deep);
+}
+
+.seedBtn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--ink-deep);
+}
+
+.seedBtnSm {
+  height: 46px;
+  padding: 0 18px 0 20px;
+  font-size: 16px;
+  box-shadow: 0 4px 0 var(--ink-deep);
+}
+
+/* Secondary: a cream ring on dark ground; the cream "flesh" rises inside on hover. */
+.fleshBtn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 26px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(31, 26, 24, 0.45);
+  color: var(--brand-cream);
+  box-shadow: inset 0 0 0 2px var(--brand-cream);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.fleshBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand-cream);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.42s var(--ease-out);
+}
+
+.fleshBtn:hover {
+  color: var(--ink-deep);
+}
+
+.fleshBtn:hover::before {
+  transform: scaleY(1);
+}
+
+.fleshBtn:active {
+  transform: scale(0.97);
+}
+
+.seedBtn:focus-visible,
+.fleshBtn:focus-visible {
+  outline: 3px solid var(--brand-cream);
+  outline-offset: 4px;
+}
+
+/* On cream pages the focus ring needs a dark colour to show. */
+.onLight .seedBtn:focus-visible,
+.onLight .fleshBtn:focus-visible {
+  outline-color: var(--brand-plum);
+}
+
+@media (max-width: 480px) {
+  .seedBtn {
+    height: 52px;
+    font-size: 17px;
+  }
+
+  .seedBtnSm {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .fleshBtn {
+    height: 52px;
+    font-size: 18px;
+  }
+}
+
+/* Touch screens: no sticky hover state after a tap. */
+@media (hover: none) {
+  .seedBtn:hover {
+    transform: none;
+    box-shadow: 0 5px 0 var(--ink-deep);
+  }
+
+  .seedBtnSm:hover {
+    box-shadow: 0 4px 0 var(--ink-deep);
+  }
+
+  .seedBtn:hover .seed {
+    translate: none;
+  }
+
+  .seedBtn:hover .rollInner,
+  .fleshBtn:hover .rollInner {
+    transform: none;
+  }
+
+  .fleshBtn:hover {
+    color: var(--brand-cream);
+  }
+
+  .fleshBtn:hover::before {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rollInner,
+  .seed,
+  .seedBtn,
+  .fleshBtn,
+  .fleshBtn::before {
+    transition-duration: 1ms;
+  }
+}

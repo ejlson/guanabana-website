@@ -1,0 +1,482 @@
+/* The Christmas page: the "Christmas H" board on the design canvas (1440 wide).
+   The top is wrapped like a present: the palm-frond print as paper, a plum ribbon each
+   way, a cream bow where they cross and a gift tag holding the title. The set menu
+   below borrows the menu page's sheet (MenuPage.module.css). */
+
+/* ---- The wrapped present ---- */
+
+.wrap {
+  position: relative;
+  overflow: hidden;
+  min-height: 760px;
+  /* The tag's left edge sits 150px in on a 1440 page, and stays put relative to the ribbon on wider screens. */
+  padding: 110px 20px 90px max(20px, calc(50% - 570px));
+  background: url("/brand/palm-fronds-salmon.svg") center / cover;
+}
+
+.ribbonH,
+.ribbonV {
+  position: absolute;
+  background: var(--brand-plum);
+}
+
+.ribbonH {
+  left: 0;
+  right: 0;
+  top: 330px;
+  height: 90px;
+  box-shadow:
+    inset 0 3px 0 rgba(31, 26, 24, 0.25),
+    inset 0 -3px 0 rgba(31, 26, 24, 0.25);
+}
+
+.ribbonV {
+  top: 0;
+  bottom: 0;
+  left: calc(50% + 330px);
+  width: 90px;
+  box-shadow:
+    inset 3px 0 0 rgba(31, 26, 24, 0.25),
+    inset -3px 0 0 rgba(31, 26, 24, 0.25);
+}
+
+.bow {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + 240px);
+  top: 270px;
+  width: 270px;
+  height: auto;
+  overflow: visible;
+}
+
+.tag {
+  position: relative;
+  z-index: 3;
+  width: min(560px, 100%);
+  padding: 60px 54px 50px;
+  border: 2px solid var(--ink-deep);
+  border-radius: 22px;
+  background: var(--brand-cream);
+  box-shadow: 0 8px 0 var(--ink-deep);
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+/* The hole the tag hangs from. */
+.hole {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border: 2px solid var(--ink-deep);
+  border-radius: 50%;
+  background: var(--brand-plum);
+}
+
+.to {
+  margin: 0;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-plum);
+}
+
+.title {
+  margin: 18px 0 18px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(48px, 5.6vw, 80px);
+  line-height: 0.95;
+  color: var(--brand-leaf);
+  text-wrap: balance;
+}
+
+.titleSub {
+  display: block;
+  margin-top: 6px;
+  font-style: italic;
+  font-size: 0.45em;
+  line-height: 1.1;
+  color: var(--brand-plum);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.price b {
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3vw, 42px);
+  line-height: 1;
+}
+
+.price span {
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 28px;
+}
+
+/* A text link underlined in its own colour; the line wipes away on hover. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 100% 2px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.link:hover {
+  background-size: 0% 2px;
+  background-position: 100% calc(50% + 0.8em);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--brand-plum);
+  outline-offset: 4px;
+}
+
+/* ---- The set menu ---- */
+
+.lede {
+  margin: 6px 0 0;
+  max-width: 44em;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-deep);
+}
+
+.menuKey {
+  margin: -30px 0 44px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* ---- How to book ---- */
+
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  margin-top: 60px;
+  padding: 56px 60px 60px;
+  border-radius: 24px;
+  background: var(--brand-leaf);
+  color: var(--brand-cream);
+}
+
+/* Beats the plum ring that .onLight sets for cream pages (the doubled class wins on
+   specificity): the panel is dark, so the ring is cream. */
+.book.book a:focus-visible {
+  outline: 3px solid var(--brand-cream);
+  outline-offset: 4px;
+}
+
+.label {
+  margin: 0 0 10px;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  /* Cream, not salmon: salmon on leaf green is only 2.7:1. */
+  color: var(--brand-cream);
+  opacity: 0.85;
+}
+
+.bookTitle,
+.termsTitle {
+  margin: 0 0 22px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.bookTitle {
+  font-size: clamp(38px, 3.6vw, 52px);
+}
+
+.termsTitle {
+  margin-bottom: 14px;
+  font-size: clamp(28px, 2.4vw, 34px);
+  line-height: 1.1;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: start;
+  gap: 14px;
+  padding: 10px 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-cream);
+  color: var(--brand-leaf);
+  font-family: var(--font-poster), sans-serif;
+  font-size: 18px;
+}
+
+.contactLead {
+  margin: 26px 0 0;
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+.contact {
+  margin: 4px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.35;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  text-decoration: none;
+}
+
+/* Long enough to push the grid column wider on narrow desktops: let it break instead. */
+.email {
+  overflow-wrap: anywhere;
+}
+
+.book > div {
+  min-width: 0;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.bookActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-top: 30px;
+}
+
+/* The secondary button on green: just the cream ring, no dark fill. */
+.book .clear {
+  background: transparent;
+}
+
+.terms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terms li {
+  position: relative;
+  padding: 12px 0 12px 26px;
+  border-bottom: 1px solid rgba(250, 235, 204, 0.22);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* A salmon seed for each bullet. */
+.terms li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 19px;
+  width: 9px;
+  height: 13px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--brand-salmon);
+}
+
+/* ---- Smaller screens ---- */
+
+/* Below 1100px there's no room for the tag beside the bow: the tag centres, and the
+   ribbons move to the bottom and right of the paper with a smaller bow, as on the phone board. */
+@media (max-width: 1099px) {
+  .wrap {
+    min-height: 0;
+    padding: 56px 24px 170px;
+  }
+
+  .tag {
+    margin: 0 auto;
+  }
+
+  .ribbonH {
+    top: auto;
+    bottom: 56px;
+    height: 64px;
+  }
+
+  .ribbonV {
+    left: auto;
+    right: 64px;
+    width: 64px;
+  }
+
+  .bow {
+    left: auto;
+    right: 4px;
+    top: auto;
+    bottom: 26px;
+    width: 180px;
+  }
+
+  .book {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .wrap {
+    padding: 40px 22px 150px;
+  }
+
+  .ribbonH {
+    bottom: 44px;
+    height: 54px;
+  }
+
+  .ribbonV {
+    right: 44px;
+    width: 54px;
+  }
+
+  .bow {
+    right: -4px;
+    bottom: 18px;
+    width: 130px;
+  }
+
+  .tag {
+    padding: 44px 22px 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 0 var(--ink-deep);
+    transform: rotate(-1.5deg);
+  }
+
+  .hole {
+    top: 14px;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+  }
+
+  .to {
+    font-size: 12px;
+  }
+
+  .title {
+    margin: 12px 0 12px;
+  }
+
+  .price span {
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .lede {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .menuKey {
+    margin: -18px 0 28px;
+    font-size: 15px;
+  }
+
+  .book {
+    margin-top: 56px;
+    padding: 34px 22px 30px;
+    border-radius: 22px;
+  }
+
+  .steps li {
+    font-size: 16px;
+  }
+
+  .contact {
+    font-size: 26px;
+  }
+
+  /* The address is too long for the display face on a phone: plain bold text, as on the phone board. */
+  .email {
+    font-family: var(--font-text), sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .bookActions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .terms li {
+    font-size: 15px;
+  }
+}
+
+@media (hover: none) {
+  .link:hover {
+    background-size: 100% 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition-duration: 1ms;
+  }
+}
+
+/* The narrowest phones: "Christmas" must fit inside the tag. */
+@media (max-width: 400px) {
+  .title {
+    font-size: 40px;
+  }
+}

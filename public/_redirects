@@ -1,0 +1,10 @@
+# Old Squarespace addresses → new pages
+/main-menu /menu 301
+/bookings /contact#book 301
+/christmasbookings /christmas 301
+/guanabana-gallery /gallery 301
+/blog/2025/10/20/-celebrate-christmas-the-guanabana-way-camdens-caribbean-christmas-experience /blog/christmas-the-guanabana-way 301
+/blog/2024/3/11/ramadan-in-guanabana /blog/ramadan-at-guanabana 301
+/blog/2024/2/22/a-warm-embrace-celebrating-mothers-day-at-guanabana /blog/mothers-day-at-guanabana 301
+/blog/2023/12/12/savour-the-fusion-guanabanas-island-roast-dinner-in-kentish-town-camden-featured-by-the-infatuation-and-hot-dinners /blog/the-island-roast 301
+/blog/category/* /blog 301

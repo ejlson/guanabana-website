@@ -1,0 +1,202 @@
+/* "Footer J" on the design canvas: plum, cream type, ending in the home hero's flower bed. */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-plum);
+  color: var(--brand-cream);
+  /* Width of the 1440 x 900 leaf stage: always the full width, so the plants reach both
+     edges on any screen, but never so narrow that the flowers turn to crumbs on a phone
+     (the sides are cropped instead). */
+  --stage-w: max(760px, 100vw);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px clamp(20px, 6.9vw, 100px) 0;
+}
+
+.word {
+  width: 340px;
+  height: auto;
+}
+
+.blurb {
+  max-width: 26em;
+  margin: 22px 0 28px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.label {
+  margin: 0 0 14px;
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.text a,
+.links a,
+.small a,
+a.small {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.text a:hover,
+.links a:hover,
+.small a:hover,
+a.small:hover {
+  background-size: 100% 2px;
+}
+
+.phone {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+.hours {
+  margin: 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(250, 235, 204, 0.25);
+}
+
+.hoursRow dt {
+  font-weight: 600;
+}
+
+.hoursRow dd {
+  margin: 0;
+}
+
+/* Copyright, page links and back to top. */
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 28px;
+  margin: 40px max(clamp(20px, 6.9vw, 100px), (100% - 1240px) / 2) 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(250, 235, 204, 0.25);
+}
+
+.small {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Big enough to tap. */
+.links a,
+.text a,
+a.small {
+  display: inline-block;
+  min-height: 24px;
+}
+
+/* Beats the plum ring that .onLight sets for cream pages: the footer is plum. */
+.footer.footer a:focus-visible {
+  outline: 3px solid var(--brand-cream);
+  outline-offset: 4px;
+}
+
+/* The flower bed: whole painted plants (lib/footerPlants.ts) standing on the footer's
+   foot across the full width. Tucked up a little under the links to keep the footer short. */
+.band {
+  position: relative;
+  height: calc(var(--stage-w) * 0.27);
+  margin-top: calc(var(--stage-w) * -0.03);
+  pointer-events: none;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--stage-w);
+  height: 100%;
+  translate: -50% 0;
+}
+
+.plant {
+  position: absolute;
+  bottom: 0;
+  height: auto;
+  max-width: none;
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    grid-template-columns: 1fr;
+    padding-top: 56px;
+  }
+
+  .word {
+    width: 240px;
+  }
+
+  .base {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Only the middle of the stage shows here, and its plants start lower: close the gap. */
+  .band {
+    margin-top: -60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text a,
+  .links a,
+  .small a,
+  a.small {
+    transition-duration: 1ms;
+  }
+}

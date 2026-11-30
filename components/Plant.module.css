@@ -1,0 +1,9 @@
+.plant {
+  position: absolute;
+}
+
+.plant img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.4));
+}

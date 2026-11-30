@@ -1,0 +1,79 @@
+/* Guanabana tokens (Guanabana Design System).
+   Fonts come from next/font in app/layout.tsx as --font-display / --font-poster / --font-text. */
+
+:root {
+  --brand-cream: #faebcc;
+  --brand-salmon: #e59170;
+  --brand-orange: #e27227;
+  --brand-sage: #777f5d;
+  --brand-plum: #673248;
+  --brand-leaf: #4e6334;
+  --ink-deep: #1f1a18;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --target-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* No visible scrollbar: the page still scrolls with the wheel, trackpad, keys and touch. */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--ink-deep);
+  color: var(--brand-cream);
+  font-family: var(--font-text), system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--brand-cream);
+  color: var(--ink-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

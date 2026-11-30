@@ -1,0 +1,196 @@
+/* Header for cream pages ("Menu E" board): ink links, boxed ink wordmark centred. */
+
+/* Sticks to the top of the window on a fade rather than a block: no fill behind the
+   links, only a backdrop blur that tapers into the page over --fade. The
+   negative margin keeps the page where it was; the fade zone lets clicks through.
+   It slides away while scrolling down (data-hidden, set by AutoHideHeader) and comes
+   back on scrolling up. z-index 30: above the page, below the Christmas sticker (40)
+   and pop-up (60). */
+.header {
+  --fade: 40px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  isolation: isolate;
+  padding: env(safe-area-inset-top, 0px) clamp(20px, 4.4vw, 64px) var(--fade);
+  margin-bottom: calc(-1 * var(--fade));
+  color: var(--ink-deep);
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-out);
+}
+
+/* Clear, with a gradient blur behind it: no fill, just the page behind blurred,
+   strongest at the top of the window and easing to nothing at the bottom of the fade.
+   Two layers (a strong blur near the top, a light one reaching lower) make the
+   blur itself taper, not only its opacity. */
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.header::before {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 75%);
+}
+
+.header::after {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+/* Without backdrop blur the links would sit on bare page: give them a soft cream wash. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header::before {
+    background: linear-gradient(to bottom, var(--brand-cream), transparent);
+  }
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.header[data-hidden] {
+  transform: translateY(-100%);
+}
+
+/* Focus inside shows it at once (before the browser scrolls to the focused link),
+   so keyboard focus never lands off screen or makes the page jump. */
+.header:focus-within {
+  transform: none;
+  transition: none;
+}
+
+/* In-page jumps (the menu's #drinks, #island-roast) land below the header. Off while
+   focus is in the header: its own links sit in that band, and the browser would
+   scroll the page to "reveal" them. */
+:global(html):has(.header):not(:has(.header:focus-within)) {
+  scroll-padding-top: 110px;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 100px;
+  gap: 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listEnd {
+  justify-content: flex-end;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0% 2px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  background-size: 100% 2px;
+}
+
+.brand {
+  display: block;
+  border-radius: 6px;
+}
+
+.brand img {
+  display: block;
+  width: clamp(160px, 15vw, 220px);
+  height: auto;
+}
+
+.link:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--brand-plum);
+  outline-offset: 4px;
+}
+
+/* Narrow screens: wordmark on top, links in one centred row beneath it;
+   the booking button moves into the page. */
+@media (max-width: 1060px) {
+  .nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0;
+    min-height: 0;
+    padding-top: 18px;
+    font-size: 15px;
+  }
+
+  .brand {
+    order: -1;
+    margin-bottom: 6px;
+  }
+
+  .list {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .listEnd {
+    justify-content: center;
+  }
+
+  .book {
+    display: none;
+  }
+
+  :global(html):has(.header):not(:has(.header:focus-within)) {
+    scroll-padding-top: 140px;
+  }
+
+  .link {
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    font-size: 14px;
+  }
+
+  .list {
+    gap: 14px;
+  }
+}
+
+@media (hover: none) {
+  .link:hover:not([aria-current="page"]) {
+    background-size: 0% 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition-duration: 1ms;
+  }
+
+  .header {
+    transition: none;
+  }
+}

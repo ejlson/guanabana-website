@@ -1,0 +1,737 @@
+/* The blog: the "Blog B" boards on the design canvas (BlogB 1440 wide,
+   BlogBPhone 390 wide), and the post pages in the same dress.
+   Cream page, the latest story beside its photo, arched cards, a green Instagram band. */
+
+.page {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--brand-cream);
+  color: var(--ink-deep);
+  --muted: #5a5450;
+  --rule: rgba(78, 99, 52, 0.3);
+}
+
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 6.9vw, 100px) 90px;
+}
+
+.main a:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid var(--brand-plum);
+  outline-offset: 4px;
+}
+
+/* Title, sprig and lede beside the filter chips. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 40px;
+  margin-bottom: 56px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.title,
+.leadTitle,
+.cardTitle,
+.postTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+}
+
+.title {
+  font-size: clamp(68px, 7.6vw, 110px);
+  line-height: 0.95;
+  color: var(--brand-leaf);
+}
+
+.lede {
+  margin: 14px 0 0;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Leaves stand on the bottom of their box, at board positions scaled by --s. */
+.sprig,
+.bandLeaves {
+  position: relative;
+  flex: none;
+  --s: 1;
+}
+
+.sprig {
+  width: calc(112px * var(--s));
+  height: calc(80px * var(--s));
+  margin-bottom: calc(6px * var(--s));
+}
+
+.leaf {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--x) * 1px * var(--s));
+  width: calc(var(--w) * 1px * var(--s));
+  max-width: none;
+  height: auto;
+  transform: rotate(var(--rot));
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+@media (min-width: 1061px) {
+  .sprig {
+    --s: 1.4;
+  }
+}
+
+/* The header hides its booking button below 1061px; this one stands in for it. */
+.page .book {
+  display: none;
+  margin-top: 22px;
+}
+
+@media (max-width: 1060px) {
+  .page .book {
+    display: inline-flex;
+  }
+}
+
+/* Filter chips: All, then one per category. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-deep);
+  box-shadow: inset 0 0 0 1.5px rgba(31, 26, 24, 0.35);
+  font-family: var(--font-text), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+}
+
+.chip:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink-deep);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink-deep);
+  color: var(--brand-cream);
+  box-shadow: none;
+}
+
+/* Small poster-type labels. */
+.kick {
+  margin: 0;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-plum);
+}
+
+.meta {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Pictures: a link around the image. Photos fill the frame; posters sit whole,
+   inset from the curved corners, on a leaf ground. */
+.frame {
+  display: block;
+  overflow: hidden;
+}
+
+.photo,
+.poster {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.poster {
+  padding: 6%;
+  object-fit: contain;
+  background: var(--brand-leaf);
+}
+
+/* The latest story. */
+.lead {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.leadFrame {
+  aspect-ratio: 5 / 4;
+  border-radius: 6px 6px 220px 6px;
+  box-shadow:
+    0 2px 4px rgba(58, 30, 18, 0.08),
+    0 16px 32px -18px rgba(58, 30, 18, 0.32);
+  transform: translateZ(0);
+  transition:
+    transform 0.6s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+
+/* The depth hover, as on the story arches below, scaled down for the larger picture. */
+.lead .leadFrame img {
+  transform: scale(1.05);
+  transition-duration: 0.8s;
+}
+
+.lead:hover .leadFrame,
+.lead:focus-within .leadFrame {
+  transform: scale(1.02);
+  box-shadow:
+    0 4px 8px rgba(58, 30, 18, 0.1),
+    0 36px 60px -24px rgba(58, 30, 18, 0.5);
+}
+
+.lead:hover .leadFrame img,
+.lead:focus-within .leadFrame img {
+  transform: scale(1);
+}
+
+.lead .leadFrame:active {
+  transform: scale(1.01);
+  transition-duration: 0.2s;
+}
+
+.leadTitle {
+  margin: 14px 0 18px;
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.04;
+}
+
+.leadSummary {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.lead .meta {
+  margin-bottom: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* The flesh button with an ink ring, for the cream page. */
+.page .fleshInk {
+  background: transparent;
+  color: var(--ink-deep);
+  box-shadow: inset 0 0 0 2px var(--ink-deep);
+}
+
+.page .fleshInk::before {
+  background: var(--ink-deep);
+}
+
+.page .fleshInk:hover {
+  color: var(--brand-cream);
+}
+
+/* Text link: an underline that wipes away on hover, ending in a seed or an arrow. */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target-min);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 100% 2px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.textLink:hover {
+  background-size: 0% 2px;
+  background-position: 100% calc(50% + 0.8em);
+}
+
+.textLink svg {
+  flex: none;
+  transition: translate 0.28s var(--ease-out);
+}
+
+.textLink:hover svg {
+  translate: 4px 0;
+}
+
+/* "More stories" with a vine strip. */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 90px 0 36px;
+}
+
+.ruleTitle {
+  margin: 0;
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--brand-plum);
+}
+
+.vine {
+  flex: 1;
+  height: 22px;
+  background: url("/brand/vine-border-strip.svg") repeat-x left center / auto 100%;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+/* Same depth hover as the menu's house favourites: the arch comes a touch towards
+   the viewer, its warm shadow deepens, and the picture inside eases back. */
+.arch {
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 4px 4px;
+  box-shadow:
+    0 2px 4px rgba(58, 30, 18, 0.08),
+    0 12px 24px -14px rgba(58, 30, 18, 0.32);
+  transform: translateZ(0);
+  transition:
+    transform 0.6s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+
+.card .arch img {
+  transform: scale(1.06);
+  transition-duration: 0.8s;
+}
+
+.card:hover .arch,
+.card:focus-within .arch {
+  transform: scale(1.03);
+  box-shadow:
+    0 4px 8px rgba(58, 30, 18, 0.1),
+    0 28px 48px -18px rgba(58, 30, 18, 0.5);
+}
+
+.card:hover .arch img,
+.card:focus-within .arch img {
+  transform: scale(1);
+}
+
+.card .arch:active {
+  transform: scale(1.015);
+  transition-duration: 0.2s;
+}
+
+.cardKick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 16px 0 0;
+}
+
+.cardTitle {
+  margin: 8px 0 8px;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.cardSummary {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The Instagram band. */
+.bandWrap {
+  position: relative;
+  margin-top: 160px;
+}
+
+.bandLeaves {
+  position: absolute;
+  left: 56px;
+  bottom: calc(100% - 14px);
+  width: 110px;
+  height: 0;
+  --s: 1.2;
+}
+
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 36px;
+  border-radius: 24px;
+  background: var(--brand-leaf);
+  color: var(--brand-cream);
+}
+
+.seal {
+  width: 60px;
+  height: auto;
+}
+
+.bandText {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Beats the plum ring that .onLight sets for cream pages: the band is dark. */
+.page .band a:focus-visible {
+  outline-color: var(--brand-cream);
+}
+
+/* A post page. */
+.post {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target-min);
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.postTitle {
+  margin: 12px 0 14px;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.05;
+  color: var(--brand-leaf);
+}
+
+.postHero {
+  margin: 32px 0 40px;
+}
+
+/* Whole picture, no crop: as wide as the column, no taller than the screen. */
+.postHero img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(80vh, 860px);
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.postHeroPoster img {
+  padding: 4%;
+  background: var(--brand-leaf);
+}
+
+.postHero figcaption,
+.prose figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.prose {
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.1em;
+}
+
+.prose h2 {
+  margin: 1.6em 0 0.5em;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--brand-leaf);
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose a {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.prose blockquote {
+  margin: 1.4em 0;
+  padding-left: 22px;
+  border-left: 3px solid var(--brand-salmon);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-text), sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.prose figure {
+  margin: 1.6em 0;
+}
+
+.prose figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Tablet: four cards become two; chips go under the title. */
+@media (max-width: 1100px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lead {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .leadFrame {
+    aspect-ratio: 4 / 5;
+    max-height: 640px;
+    width: 100%;
+    border-radius: 6px 6px 120px 6px;
+  }
+
+  .band {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .band a {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* Phone: cards become rows, a small arch beside the words. */
+@media (max-width: 700px) {
+  .main {
+    padding-top: 28px;
+    padding-bottom: 56px;
+  }
+
+  .head {
+    margin-bottom: 26px;
+  }
+
+  .lede {
+    font-size: 16px;
+  }
+
+  .leadTitle {
+    margin: 10px 0 12px;
+  }
+
+  .leadSummary {
+    font-size: 17px;
+  }
+
+  .lead .meta {
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .rule {
+    margin: 50px 0 4px;
+  }
+
+  .vine {
+    height: 18px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .cardKick {
+    margin: 0;
+  }
+
+  .cardKick .kick {
+    font-size: 12px;
+  }
+
+  .cardKick .meta {
+    font-size: 13px;
+  }
+
+  .cardTitle {
+    margin: 6px 0;
+    font-size: 21px;
+  }
+
+  .cardSummary {
+    display: none;
+  }
+
+  .card .textLink {
+    min-height: 36px;
+    font-size: 15px;
+  }
+
+  .bandWrap {
+    margin-top: 130px;
+  }
+
+  .bandLeaves {
+    --s: 1;
+  }
+
+  .band {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 16px;
+    padding: 26px 22px;
+    border-radius: 22px;
+  }
+
+  .seal {
+    width: 50px;
+  }
+
+  .bandText {
+    font-size: 16px;
+  }
+
+  .prose {
+    font-size: 17px;
+  }
+
+  .prose h2 {
+    font-size: 26px;
+  }
+}
+
+@media (hover: none) {
+  .textLink:hover svg {
+    transform: none;
+    translate: none;
+  }
+
+  .textLink:hover {
+    background-size: 100% 2px;
+  }
+
+  .card:hover .arch,
+  .card:hover .arch img,
+  .lead:hover .leadFrame,
+  .lead:hover .leadFrame img {
+    transform: none;
+  }
+
+  .lead:hover .leadFrame {
+    box-shadow:
+      0 2px 4px rgba(58, 30, 18, 0.08),
+      0 16px 32px -18px rgba(58, 30, 18, 0.32);
+  }
+
+  .card:hover .arch {
+    box-shadow:
+      0 2px 4px rgba(58, 30, 18, 0.08),
+      0 12px 24px -14px rgba(58, 30, 18, 0.32);
+  }
+
+  .chip:hover:not([aria-pressed="true"]) {
+    box-shadow: inset 0 0 0 1.5px rgba(31, 26, 24, 0.35);
+  }
+
+  .page .fleshInk:hover {
+    color: var(--ink-deep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .poster,
+  .arch,
+  .card .arch img,
+  .leadFrame,
+  .lead .leadFrame img,
+  .chip,
+  .textLink,
+  .textLink svg {
+    transition-duration: 1ms;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "project": "xts9qlfm",
+  "dataset": "production",
+  "apiVersion": "2025-02-19",
+  "restaurant": "guanabana",
+  "snapshot": "lib/posts.snapshot.json",
+  "imageDir": "public/cms",
+  "imagePath": "/cms"
+}

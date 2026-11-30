@@ -1,0 +1,373 @@
+/* The gallery page: the "Gallery D" boards on the design canvas (1440 and 390 wide).
+   Cream page; three chapters, each a large photo beside its words and a row of four
+   arched photos; vine strips around the G seal between them. Brand leaves decorate it. */
+
+.page {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--brand-cream);
+  color: var(--ink-deep);
+}
+
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 70px clamp(20px, 6.9vw, 100px) 60px;
+}
+
+/* Title with its leaf sprig, and an arch of the palm-frond print on the right. */
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(64px, 7.6vw, 110px);
+  line-height: 0.95;
+  color: var(--brand-leaf);
+}
+
+.head .headArch {
+  width: 170px;
+  height: 220px;
+}
+
+/* A sprig: leaves standing on one baseline, sized from the board by --s. */
+.sprig {
+  --s: 1;
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.leaf {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--x) * var(--s) * 1px);
+  width: calc(var(--w) * var(--s) * 1px);
+  max-width: none;
+  height: auto;
+  transform: rotate(var(--rot));
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+/* Pushed right by as far as its first leaf leans left, so it never touches the title. */
+.titleSprig {
+  --s: 1.6;
+  width: calc(112px * var(--s));
+  margin-left: calc(36px * var(--s));
+  height: calc(80px * var(--s));
+}
+
+/* The tilted leaves lean up to 95px left of where they stand, so the sprig is pushed
+   right by that much: they stay inside the words column instead of running onto the
+   photo or off the page. */
+.chapterSprig {
+  --s: 0.8;
+  width: calc(380px * var(--s));
+  margin-left: calc(95px * var(--s));
+  height: calc(250px * var(--s));
+  /* Room for the bases of the tilted leaves, which swing below the baseline. */
+  margin-bottom: calc(40px * var(--s));
+}
+
+/* A chapter: words beside the large photo, the four arches under them. */
+.lead {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  align-items: end;
+}
+
+.leadFlip {
+  grid-template-columns: 2fr 1fr;
+}
+
+.leadFlip .words {
+  order: 2;
+}
+
+.kick {
+  margin: 0;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-plum);
+}
+
+.chapterTitle {
+  margin: 10px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(48px, 5vw, 72px);
+  line-height: 1;
+  color: var(--brand-leaf);
+}
+
+.text {
+  max-width: 380px;
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.leadPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px 6px 200px 6px;
+}
+
+.leadFlip .leadPhoto {
+  border-radius: 6px 6px 6px 200px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  min-width: 0;
+}
+
+/* A row of pictures only, so reversing the direction changes nothing but their order. */
+.tilesFlip {
+  direction: rtl;
+}
+
+.arch {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 4px 4px;
+}
+
+.print {
+  background: url("/brand/palm-fronds-salmon.svg") center / cover;
+}
+
+.sealTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-leaf);
+}
+
+.sealTile img {
+  width: 96px;
+  height: auto;
+}
+
+/* Between chapters: vine strips either side of the G seal. */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 90px 0 110px;
+}
+
+.vine {
+  flex: 1;
+  height: 26px;
+  background: url("/brand/vine-border-strip.svg") repeat-x left center / auto 100%;
+}
+
+.vineFlip {
+  transform: scaleX(-1);
+}
+
+.seal {
+  width: 58px;
+  height: auto;
+}
+
+/* Book a table and Instagram, between two sprigs. */
+.cta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 90px;
+  padding: 40px 0 10px;
+}
+
+.ctaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.ctaSide {
+  width: 200px;
+  height: 200px;
+}
+
+.ctaPhone {
+  display: none;
+  width: 170px;
+  height: 90px;
+}
+
+/* The shared secondary button is drawn for dark ground; on cream it is an ink ring. */
+.page .inkRing {
+  background: transparent;
+  color: var(--ink-deep);
+  box-shadow: inset 0 0 0 2px var(--ink-deep);
+}
+
+.page .inkRing::before {
+  background: var(--ink-deep);
+}
+
+.page .inkRing:hover {
+  color: var(--brand-cream);
+}
+
+@media (max-width: 1279px) {
+  .chapterSprig {
+    --s: 0.55;
+  }
+}
+
+/* Below 1024px the words go above the photo, as on the phone board. */
+@media (max-width: 1023px) {
+  .main {
+    padding-top: 40px;
+  }
+
+  .head {
+    grid-template-columns: 1fr;
+    margin-bottom: 16px;
+  }
+
+  .head .headArch,
+  .ctaSide {
+    display: none;
+  }
+
+  .titleSprig {
+    --s: 1;
+  }
+
+  .lead,
+  .leadFlip {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .leadFlip .words {
+    order: 0;
+  }
+
+  .tilesFlip {
+    direction: ltr;
+  }
+
+  .chapterSprig {
+    --s: 0.53;
+  }
+
+  .text {
+    max-width: 560px;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+
+  .leadPhoto {
+    aspect-ratio: 4 / 3;
+    border-radius: 6px 6px 110px 6px;
+  }
+
+  .leadFlip .leadPhoto {
+    border-radius: 6px 6px 6px 110px;
+  }
+
+  .tiles {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .sealTile img {
+    width: 62px;
+  }
+
+  .divider {
+    gap: 14px;
+    margin: 46px 0 30px;
+  }
+
+  .divider .vine {
+    height: 18px;
+  }
+
+  .seal {
+    width: 40px;
+  }
+
+  .cta {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 50px;
+    padding: 0 0 6px;
+  }
+
+  .ctaButtons {
+    gap: 16px;
+  }
+
+  .ctaPhone {
+    display: block;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 639px) {
+  .main {
+    padding-top: 34px;
+    padding-bottom: 50px;
+  }
+
+  /* Smaller, so the sprig fits beside the title on a 390px phone. */
+  .titleSprig {
+    --s: 0.75;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+  }
+}
+
+/* Touch screens: no sticky hover fill after a tap. */
+@media (hover: none) {
+  .page .inkRing:hover {
+    color: var(--ink-deep);
+  }
+}

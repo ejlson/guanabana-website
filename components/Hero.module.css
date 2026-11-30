@@ -1,0 +1,308 @@
+/* Home hero: the "Home · desktop" board (1440 x 900) from the design canvas.
+   Layers, back to front: photo, wash, painted leaf stage, copy (with its own scrim), header.
+
+   --h is the hero height. --stage-w is the width of the 1440 x 900 leaf stage: at least
+   1.6 x the height, so the stage always reaches the top; normally the full width, so it
+   covers the sides; but never more than 2.08 x the height (stage at most 1.3 x the hero),
+   so on wide, short windows the flower bed can't climb up behind the heading. */
+
+.hero {
+  --h: max(100vh, 560px);
+  --stage-w: clamp(calc(var(--h) * 1.6), 100vw, calc(var(--h) * 2.08));
+  position: relative;
+  isolation: isolate;
+  height: var(--h);
+  overflow: hidden;
+  background: var(--ink-deep);
+  color: var(--brand-cream);
+}
+
+@supports (height: 100svh) {
+  .hero {
+    --h: max(100svh, 560px);
+  }
+}
+
+/* main and section fill the hero; they carry no z-index, so their children
+   stack in the hero's single stacking context. */
+.layers {
+  position: absolute;
+  inset: 0;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(31, 26, 24, 0.55) 0%,
+    rgba(31, 26, 24, 0.2) 38%,
+    rgba(31, 26, 24, 0.2) 70%,
+    rgba(31, 26, 24, 0.55) 100%
+  );
+}
+
+/* The leaf frame keeps the board's 1440 x 900 proportions, anchored to the bottom and
+   centred, so every plant keeps its place relative to the others. Plants that hang
+   past the stage edges (the big fronds) fill the sides on very wide screens. */
+.stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  width: var(--stage-w);
+  aspect-ratio: 1440 / 900;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* Header: links either side of the centred boxed wordmark, fixed to the top of the
+   window. It sits on a fade rather than a block: an ink tint (so the cream links read
+   over the photo and leaves) with a soft backdrop blur, both dissolving over --fade
+   below the links. The fade zone lets clicks through. It slides away while scrolling
+   down (data-hidden, set by AutoHideHeader) and comes back on scrolling up.
+   z-index 30: above the hero, below the Christmas sticker (40) and pop-up (60). */
+.header {
+  --fade: 40px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  isolation: isolate;
+  padding: env(safe-area-inset-top, 0px) clamp(20px, 5.6vw, 80px) var(--fade);
+  color: var(--brand-cream);
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ink-deep) 62%, transparent) 0%,
+    color-mix(in srgb, var(--ink-deep) 40%, transparent) calc(100% - var(--fade) - 8px),
+    color-mix(in srgb, var(--ink-deep) 0%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+}
+
+@supports not (background: color-mix(in srgb, red 50%, transparent)) {
+  .header::before {
+    background: linear-gradient(to bottom, rgba(31, 26, 24, 0.62), rgba(31, 26, 24, 0));
+  }
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.header[data-hidden] {
+  transform: translateY(-100%);
+}
+
+/* Focus inside shows it at once (before the browser scrolls to the focused link),
+   so keyboard focus never lands off screen or makes the page jump. */
+.header:focus-within {
+  transform: none;
+  transition: none;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 110px;
+  gap: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navListEnd {
+  justify-content: flex-end;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0% 2px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.navLink:hover {
+  background-size: 100% 2px;
+}
+
+.brand {
+  display: block;
+  border-radius: 6px;
+}
+
+/* Boxed cream wordmark: a cream panel already reads on the photo, so the shadow is soft. */
+.brand img {
+  display: block;
+  width: clamp(170px, 16vw, 230px);
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* Copy: sits on the stage where the board puts it (its bottom 320px above the board's
+   bottom edge, 0.2222 of the stage width), so it stays clear of the flower bed. */
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--stage-w) * 0.2222);
+  isolation: isolate;
+  z-index: 4;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* Soft dark pool behind the heading. It sits above the leaves, so the cream type
+   keeps its contrast wherever plants grow behind it. */
+.copy::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: min(940px, 100%);
+  height: calc(100% + 140px);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(31, 26, 24, 0.62), rgba(31, 26, 24, 0));
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-poster), "Arial Black", sans-serif;
+  font-weight: 400;
+  font-size: clamp(40px, 4.6vw, 66px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+}
+
+.tagline {
+  margin: 10px auto 26px;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.navLink:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--brand-cream);
+  outline-offset: 4px;
+}
+
+/* Narrow screens: wordmark on top, links in one centred row beneath it. */
+@media (max-width: 1060px) {
+  .nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0;
+    min-height: 0;
+    padding-top: 18px;
+    font-size: 15px;
+  }
+
+  .brand {
+    order: -1;
+    margin-bottom: 6px;
+  }
+
+  .navList {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navListEnd {
+    justify-content: center;
+  }
+
+  /* The booking button lives in the hero copy on small screens. */
+  .navListEnd li:last-child {
+    display: none;
+  }
+
+  .navLink {
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Wrapped copy is tall on phones: keep it below the stacked header. */
+  .copy {
+    bottom: auto;
+    top: max(calc(142px + env(safe-area-inset-top, 0px)), calc(100% - var(--stage-w) * 0.2222 - 330px));
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    font-size: 14px;
+  }
+
+  .navList {
+    gap: 14px;
+  }
+}
+
+/* Touch screens: no sticky hover state after a tap. */
+@media (hover: none) {
+  .navLink:hover {
+    background-size: 0% 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink {
+    transition-duration: 1ms;
+  }
+
+  .header {
+    transition: none;
+  }
+}
