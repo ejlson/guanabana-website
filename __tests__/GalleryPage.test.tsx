@@ -3,11 +3,25 @@ import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import GalleryPage, { metadata } from "@/app/gallery/page";
-import { CHAPTERS, CTA_LEFT, CTA_PHONE, CTA_RIGHT, TITLE_LEAVES, photo } from "@/components/GalleryChapters";
+import { CHAPTERS, TITLE_LEAVES, photo, type Tile } from "@/components/GalleryChapters";
+import { GalleryStamp } from "@/components/GalleryStamp";
 import { GALLERY } from "@/lib/gallery";
 import { SITE } from "@/lib/site";
 
 const publicFile = (src: string) => join(process.cwd(), "public", src);
+const photoTiles = (tiles: Tile[]) => tiles.flatMap((t) => (t.kind === "photo" ? [t.photo] : []));
+const ALL_PHOTOS = CHAPTERS.flatMap((c) => photoTiles(c.tiles));
+const css = readFileSync(join(process.cwd(), "components/GalleryPage.module.css"), "utf8");
+
+/** Innermost CSS rules (selector list and declarations), comments stripped. */
+function cssRules(source: string) {
+  const bare = source.replace(/\/\*[\s\S]*?\*\//g, "");
+  return Array.from(bare.matchAll(/([^{}]+)\{([^{}]*)\}/g), (m) => ({
+    selectors: m[1].split(",").map((x) => x.trim().replace(/\s+/g, " ")),
+    body: m[2],
+  }));
+}
+const REDUCED_AT = "@media (prefers-reduced-motion: reduce)";
 
 describe("Gallery page", () => {
   it("is titled Gallery with a canonical URL", () => {
@@ -33,121 +47,211 @@ describe("Gallery page", () => {
     expect(within(nav).getByRole("link", { name: "Gallery" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("has the three chapters in order, each a labelled section", () => {
+  it("has the three chapters in order, each a section labelled by its heading", () => {
     render(<GalleryPage />);
-    const h2s = within(screen.getByRole("main")).getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(h2s).toEqual(["The food", "The drinks", "The room"]);
-    for (const c of CHAPTERS) {
-      const section = screen.getByRole("region", { name: c.title });
-      expect(within(section).getByText(c.text)).toBeInTheDocument();
-    }
-  });
-
-  it("gives each chapter a Chapter N kicker above its heading, and its own photos", () => {
-    render(<GalleryPage />);
+    const main = screen.getByRole("main");
+    expect(within(main).getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "The food",
+      "The drinks",
+      "The room",
+    ]);
     CHAPTERS.forEach((c, i) => {
       const section = screen.getByRole("region", { name: c.title });
-      const kicker = within(section).getByText(`Chapter ${i + 1}`);
-      const h2 = within(section).getByRole("heading", { level: 2, name: c.title });
-      expect(kicker.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      expect(h2).toHaveAttribute("id", `h-${c.id}`);
       expect(section).toHaveAttribute("aria-labelledby", `h-${c.id}`);
-      const mine = [c.lead, ...c.tiles.filter((t) => typeof t !== "string")].map((p) => p.src);
-      const shown = within(section).getAllByRole("img").map((img) => img.getAttribute("src"));
-      expect(shown).toEqual(mine);
+      expect(within(section).getByText(`Chapter ${i + 1}`)).toBeInTheDocument();
+      expect(within(section).getByText(c.text)).toBeInTheDocument();
     });
   });
 
-  it("flips only the drinks chapter, with its photos before the print and seal", () => {
-    expect(CHAPTERS.map((c) => c.id)).toEqual(["food", "drinks", "room"]);
-    expect(CHAPTERS.filter((c) => c.flip).map((c) => c.id)).toEqual(["drinks"]);
-    const drinks = CHAPTERS[1];
-    expect(drinks.tiles).toEqual([photo("mocktail"), photo("fresh-juices"), "print", "seal"]);
-    for (const c of [CHAPTERS[0], CHAPTERS[2]]) {
-      expect(c.tiles).toHaveLength(4);
-      expect(c.tiles.every((t) => typeof t !== "string")).toBe(true);
-    }
-
+  it("puts each chapter's photos in its own section, in order, with alt text and size", () => {
     render(<GalleryPage />);
-    const section = screen.getByRole("region", { name: drinks.title });
-    // All four tiles are in the DOM; the print and seal ones are hidden from assistive tech.
-    const items = Array.from(section.querySelectorAll("li"));
-    expect(items).toHaveLength(4);
-    expect(within(items[0]).getByRole("img")).toHaveAttribute("src", "/gallery/mocktail.webp");
-    expect(within(items[1]).getByRole("img")).toHaveAttribute("src", "/gallery/fresh-juices.webp");
-    // The print and seal tiles are decoration only.
-    for (const item of items.slice(2)) {
-      expect(within(item).queryByRole("img")).toBeNull();
-      expect(item).toHaveAttribute("aria-hidden", "true");
-    }
-    expect(items[3].querySelector("img")).toHaveAttribute("src", "/brand/guanabana-g-boxed-cream.svg");
-  });
-
-  it("splits the chapters with two hidden seal dividers", () => {
-    render(<GalleryPage />);
-    const seals = document.querySelectorAll("main img[src='/brand/guanabana-g-boxed-cream.svg']");
-    // Two dividers plus the drinks seal tile.
-    expect(seals).toHaveLength(3);
-    for (const seal of seals) expect(seal.closest("[aria-hidden='true']")).not.toBeNull();
-  });
-
-  it("shows every chapter photo with its alt text and size, nothing twice", () => {
-    render(<GalleryPage />);
-    const photos = CHAPTERS.flatMap((c) => [c.lead, ...c.tiles.filter((t) => typeof t !== "string")]);
-    expect(photos).toHaveLength(13);
-    expect(new Set(photos.map((p) => p.src)).size).toBe(photos.length);
-    for (const p of photos) {
-      const img = screen.getByRole("img", { name: p.alt });
-      expect(img).toHaveAttribute("src", p.src);
-      expect(img).toHaveAttribute("width", String(p.width));
-      expect(img).toHaveAttribute("height", String(p.height));
+    for (const c of CHAPTERS) {
+      const section = screen.getByRole("region", { name: c.title });
+      const imgs = within(section).getAllByRole("img");
+      expect(imgs.map((i) => i.getAttribute("src"))).toEqual(photoTiles(c.tiles).map((p) => p.src));
+      photoTiles(c.tiles).forEach((p, i) => {
+        expect(imgs[i]).toHaveAccessibleName(p.alt);
+        expect(imgs[i]).toHaveAttribute("width", String(p.width));
+        expect(imgs[i]).toHaveAttribute("height", String(p.height));
+      });
     }
   });
 
-  it("lazy-loads every photo except the first chapter's large one", () => {
+  it("shows every photo once", () => {
+    expect(ALL_PHOTOS.length).toBeGreaterThan(0);
+    expect(new Set(ALL_PHOTOS.map((p) => p.src)).size).toBe(ALL_PHOTOS.length);
+  });
+
+  it("loads the first chapter's big photo first and lazy-loads the rest", () => {
     render(<GalleryPage />);
-    const first = screen.getByRole("img", { name: CHAPTERS[0].lead.alt });
+    const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("main img[src^='/gallery/']"));
+    expect(imgs).toHaveLength(ALL_PHOTOS.length);
+    const first = screen.getByRole("img", { name: photoTiles(CHAPTERS[0].tiles)[0].alt });
     expect(first).not.toHaveAttribute("loading");
-    const others = Array.from(document.querySelectorAll<HTMLImageElement>("main img[src^='/gallery/']")).filter(
-      (img) => img !== first,
-    );
-    expect(others.length).toBe(12);
-    for (const img of others) expect(img).toHaveAttribute("loading", "lazy");
+    expect(first).toHaveAttribute("fetchpriority", "high");
+    for (const img of imgs.filter((i) => i !== first)) {
+      expect(img).toHaveAttribute("loading", "lazy");
+      expect(img).not.toHaveAttribute("fetchpriority");
+    }
   });
 
   it("keeps decoration out of the accessibility tree", () => {
     render(<GalleryPage />);
     const main = screen.getByRole("main");
-    // Only the photos are images to assistive tech; leaves, seals and prints are hidden.
-    expect(within(main).getAllByRole("img")).toHaveLength(13);
+    // Only the photos are images to assistive tech; leaves, seals, the print and the stamp's drawing are hidden.
+    expect(within(main).getAllByRole("img")).toHaveLength(ALL_PHOTOS.length);
     for (const img of main.querySelectorAll("img[src^='/brand/']")) {
       expect(img).toHaveAttribute("alt", "");
       expect(img.closest("[aria-hidden='true']")).not.toBeNull();
     }
+    expect(main.querySelector("svg")!.closest("[aria-hidden='true']")).not.toBeNull();
   });
 
-  it("links Book a table to the booking page and More on Instagram to Instagram", () => {
+  it("hides every drawing in main, and keeps the stamp's SVG out of the tab order", () => {
+    render(<GalleryPage />);
+    const svgs = screen.getByRole("main").querySelectorAll("svg");
+    expect(svgs.length).toBeGreaterThan(0);
+    for (const svg of svgs) {
+      expect(svg.closest("[aria-hidden='true']")).not.toBeNull();
+      expect(svg).toHaveAttribute("focusable", "false");
+    }
+    // The ring's words are drawing, not the link's name.
+    const stamp = within(screen.getByRole("region", { name: "The food" })).getByRole("link", { name: "Book a table" });
+    expect(stamp).toHaveTextContent(/KENTISH TOWN/);
+    expect(stamp).toHaveAccessibleName("Book a table");
+  });
+
+  it("hides every leaf sprig, beside the title and in each chapter's words", () => {
+    render(<GalleryPage />);
+    const leaves = screen.getByRole("main").querySelectorAll("img[src^='/brand/leaf-']");
+    const expected = TITLE_LEAVES.length + CHAPTERS.flatMap((c) => c.tiles.flatMap((t) => (t.kind === "words" ? t.leaves : []))).length;
+    expect(leaves).toHaveLength(expected);
+    for (const leaf of leaves) {
+      expect(leaf).toHaveAttribute("alt", "");
+      expect(leaf.closest("[aria-hidden='true']")).not.toBeNull();
+    }
+  });
+
+  it("links the booking stamp and the closing button to the booking page", () => {
     render(<GalleryPage />);
     const main = screen.getByRole("main");
-    expect(within(main).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookingUrl);
-    expect(within(main).getByRole("link", { name: "More on Instagram" })).toHaveAttribute("href", SITE.instagram.url);
+    const book = within(main).getAllByRole("link", { name: "Book a table" });
+    expect(book).toHaveLength(2);
+    for (const a of book) expect(a).toHaveAttribute("href", SITE.bookingUrl);
   });
 
-  it("uses only images that exist in public/", () => {
+  it("puts the stamp in the food chapter and the closing button in the room chapter", () => {
     render(<GalleryPage />);
-    const srcs = Array.from(document.querySelectorAll("main img")).map((i) => i.getAttribute("src")!);
-    for (const src of srcs) expect(existsSync(publicFile(src)), src).toBe(true);
-    for (const leaf of [...TITLE_LEAVES, ...CTA_LEFT, ...CTA_RIGHT, ...CTA_PHONE, ...CHAPTERS.flatMap((c) => c.leaves)]) {
+    const inRegion = (name: string) =>
+      within(screen.getByRole("region", { name })).queryAllByRole("link", { name: "Book a table" });
+    expect(inRegion("The food")).toHaveLength(1);
+    expect(inRegion("The drinks")).toHaveLength(0);
+    expect(inRegion("The room")).toHaveLength(1);
+    expect(inRegion("The food")[0].querySelector("textPath")).not.toBeNull();
+    expect(inRegion("The room")[0].querySelector("textPath")).toBeNull();
+  });
+
+  it("gives the stamp's ring a path id that its words point at", () => {
+    render(<GalleryPage />);
+    const textPath = document.querySelector("main textPath")!;
+    const id = textPath.getAttribute("href")!.slice(1);
+    expect(document.getElementById(id)?.tagName.toLowerCase()).toBe("path");
+    expect(document.querySelectorAll(`[id="${id}"]`)).toHaveLength(1);
+  });
+
+  it("gives each stamp its own ring, and every id on the page is unique", () => {
+    render(<GalleryPage />);
+    const textPaths = document.querySelectorAll("main textPath");
+    expect(textPaths).toHaveLength(CHAPTERS.flatMap((c) => c.tiles.filter((t) => t.kind === "stamp")).length);
+    const ids = Array.from(document.querySelectorAll("[id]"), (el) => el.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("keeps two stamps on one page apart when given different ring ids", () => {
+    render(
+      <>
+        <GalleryStamp href="/a" ringId="ring-one" />
+        <GalleryStamp href="/b" ringId="ring-two" />
+      </>,
+    );
+    expect(Array.from(document.querySelectorAll("textPath"), (t) => t.getAttribute("href"))).toEqual([
+      "#ring-one",
+      "#ring-two",
+    ]);
+    expect(document.getElementById("ring-one")?.tagName.toLowerCase()).toBe("path");
+    expect(document.getElementById("ring-two")?.tagName.toLowerCase()).toBe("path");
+    expect(screen.getAllByRole("link", { name: "Book a table" }).map((a) => a.getAttribute("href"))).toEqual(["/a", "/b"]);
+  });
+
+  it("links the Instagram tile to Instagram", () => {
+    render(<GalleryPage />);
+    const drinks = screen.getByRole("region", { name: "The drinks" });
+    expect(within(drinks).getByText("More pours on Instagram")).toBeInTheDocument();
+    expect(within(drinks).getByRole("link", { name: SITE.instagram.handle })).toHaveAttribute("href", SITE.instagram.url);
+  });
+
+  it("splits the chapters with two hidden vine-and-seal dividers", () => {
+    render(<GalleryPage />);
+    const seals = screen.getByRole("main").querySelectorAll("img[src='/brand/guanabana-g-boxed-cream.svg']");
+    // Two dividers plus the drinks seal tile.
+    expect(seals).toHaveLength(3);
+    for (const s of seals) expect(s.closest("[aria-hidden='true']")).not.toBeNull();
+  });
+
+  it("uses only images that exist in public/, including those the CSS names", () => {
+    render(<GalleryPage />);
+    for (const img of document.querySelectorAll("main img")) {
+      const src = img.getAttribute("src")!;
+      expect(existsSync(publicFile(src)), src).toBe(true);
+    }
+    for (const leaf of [...TITLE_LEAVES, ...CHAPTERS.flatMap((c) => c.tiles.flatMap((t) => (t.kind === "words" ? t.leaves : [])))]) {
       expect(existsSync(publicFile(`/brand/leaf-${leaf[0]}.svg`)), leaf[0]).toBe(true);
     }
-    for (const f of ["palm-fronds-salmon.svg", "vine-border-strip.svg", "guanabana-g-boxed-cream.svg"]) {
-      expect(existsSync(publicFile(`/brand/${f}`)), f).toBe(true);
-    }
-    // Every url() in the page's CSS points at a real file too.
-    const css = readFileSync(join(process.cwd(), "components/GalleryPage.module.css"), "utf8");
-    const urls = Array.from(css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g), (m) => m[1]);
+    const urls = Array.from(css.matchAll(/url\("?([^")]+)"?\)/g), (m) => m[1]);
     expect(urls.length).toBeGreaterThan(0);
     for (const u of urls) expect(existsSync(publicFile(u)), u).toBe(true);
+  });
+
+  it("places every tile in the grid: each area has a rule in the CSS, and none repeats", () => {
+    const areas = CHAPTERS.flatMap((c) => c.tiles.map((t) => t.area));
+    expect(new Set(areas).size).toBe(areas.length);
+    for (const a of areas) expect(css, a).toMatch(new RegExp(`\\.${a}\\s*\\{\\s*grid-column`));
+  });
+
+  it("has each chapter open with its one words tile, and starts the food chapter on a photo", () => {
+    for (const c of CHAPTERS) {
+      expect(c.tiles[0].kind, c.id).toBe("words");
+      expect(c.tiles.filter((t) => t.kind === "words"), c.id).toHaveLength(1);
+    }
+    // The page marks tile 1 of chapter 1 as the photo to load first.
+    expect(CHAPTERS[0].tiles[1].kind).toBe("photo");
+    expect(new Set(CHAPTERS.map((c) => c.id)).size).toBe(CHAPTERS.length);
+  });
+
+  it("stops every animation and shortens every transition under reduced motion", () => {
+    const at = css.indexOf(REDUCED_AT);
+    expect(at).toBeGreaterThan(-1);
+    const outside = cssRules(css.slice(0, at));
+    const reduced = cssRules(css.slice(at + REDUCED_AT.length));
+    const reducedWith = (decl: RegExp) => new Set(reduced.filter((r) => decl.test(r.body)).flatMap((r) => r.selectors));
+
+    const stopped = reducedWith(/animation:\s*none/);
+    const animated = outside.filter((r) => /animation(-name)?:/.test(r.body)).flatMap((r) => r.selectors);
+    expect(animated.length).toBeGreaterThan(0);
+    for (const sel of animated) expect(stopped, sel).toContain(sel);
+
+    const quick = reducedWith(/transition-duration:\s*(0s?|1ms)\b/);
+    const transitioned = outside.filter((r) => /transition:/.test(r.body)).flatMap((r) => r.selectors);
+    expect(transitioned.length).toBeGreaterThan(0);
+    for (const sel of transitioned) expect(quick, sel).toContain(sel);
+  });
+
+  it("ships no client JavaScript: none of its files is a client component", () => {
+    for (const f of ["app/gallery/page.tsx", "components/GalleryChapters.ts", "components/GalleryStamp.tsx"]) {
+      const src = readFileSync(join(process.cwd(), f), "utf8");
+      expect(src, f).not.toMatch(/^\s*["']use client["']/m);
+      expect(src, f).not.toMatch(/\buse(State|Effect|LayoutEffect|Ref)\b|\bon[A-Z]\w*=/);
+    }
   });
 });
 
@@ -156,27 +260,9 @@ describe("photo()", () => {
     expect(photo("mocktail")).toBe(GALLERY.find((p) => p.src === "/gallery/mocktail.webp"));
   });
 
-  it("throws for a file that is not in the gallery", () => {
-    expect(() => photo("no-such-photo")).toThrow(/no-such-photo/);
-  });
-
-  it("wants the bare file name, not the path or extension", () => {
-    expect(() => photo("mocktail.webp")).toThrow();
-    expect(() => photo("/gallery/mocktail.webp")).toThrow();
-    expect(() => photo("")).toThrow();
-  });
-});
-
-describe("Gallery page review fixes", () => {
-  it("hides the decorative drinks tiles whole, so the list reads as two photos", () => {
-    render(<GalleryPage />);
-    const items = screen.getByRole("region", { name: "The drinks" }).querySelectorAll("li");
-    expect(Array.from(items).map((li) => li.getAttribute("aria-hidden"))).toEqual([null, null, "true", "true"]);
-    expect(within(screen.getByRole("region", { name: "The drinks" })).getAllByRole("listitem")).toHaveLength(2);
-  });
-
-  it("gives the first large photo high fetch priority", () => {
-    render(<GalleryPage />);
-    expect(screen.getByRole("img", { name: CHAPTERS[0].lead.alt })).toHaveAttribute("fetchpriority", "high");
+  it("throws for anything but a bare file name in the gallery", () => {
+    for (const bad of ["no-such-photo", "mocktail.webp", "/gallery/mocktail.webp", ""]) {
+      expect(() => photo(bad), bad).toThrow();
+    }
   });
 });

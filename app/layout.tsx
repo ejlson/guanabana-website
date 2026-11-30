@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gloock, Lilita_One, Source_Sans_3 } from "next/font/google";
+import { PageTransition } from "@/components/PageTransition";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { restaurantJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -31,12 +32,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${display.variable} ${poster.variable} ${text.variable}`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${display.variable} ${poster.variable} ${text.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        {children}
+        <PageTransition>{children}</PageTransition>
         <SmoothScroll />
         <script
           type="application/ld+json"

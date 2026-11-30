@@ -1,0 +1,121 @@
+/* The page curtain. <html data-pt> drives it:
+   "out"  swiping down over the page we are leaving (750ms, then the next page loads)
+   "hold" closed, shown before the new page paints
+   "in"   carrying on down off the new page while its content eases in (1500ms) */
+
+.curtain {
+  --pt-colour: var(--brand-plum);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--pt-colour);
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.logo {
+  width: clamp(200px, 30vw, 420px);
+  height: auto;
+}
+
+:global(html[data-pt]) .curtain {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+:global(html[data-pt="hold"]) .curtain,
+:global(html[data-pt="in"]) .curtain {
+  transform: none;
+}
+
+/* ---------- Leaving ---------- */
+
+:global(html[data-pt="out"]) .curtain {
+  animation: ptSwipeIn 750ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+/* The logo trails the screen it sits on, then settles in the middle. */
+:global(html[data-pt="out"]) .logo {
+  animation: ptLogoIn 750ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+/* The page's content drops a little and shrinks a little under it. The controller marks
+   what counts as content (data-pt-item): never a full-width block, so a page's background
+   and its full-bleed pictures stay edge to edge. */
+:global(html[data-pt="out"]) [data-pt-item] {
+  animation: ptContentOut 750ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+/* ---------- Arriving ---------- */
+
+:global(html[data-pt="in"]) .curtain {
+  animation: ptSwipeOut 850ms cubic-bezier(0.76, 0, 0.24, 1) 100ms both;
+}
+
+:global(html[data-pt="in"]) .logo {
+  animation: ptLogoOut 850ms cubic-bezier(0.76, 0, 0.24, 1) 100ms both;
+}
+
+/* The new page's content grows back to size and rises in, part by part (--pt-i, set by the controller). */
+:global(html[data-pt="in"]) [data-pt-item] {
+  animation: ptRiseIn 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(300ms + var(--pt-i, 0) * 70ms) both;
+}
+
+@keyframes ptSwipeIn {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ptSwipeOut {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ptLogoIn {
+  from {
+    opacity: 0;
+    transform: translateY(45vh);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ptLogoOut {
+  to {
+    opacity: 0;
+    transform: translateY(-45vh);
+  }
+}
+
+@keyframes ptContentOut {
+  to {
+    transform: translateY(8vh) scale(0.94);
+  }
+}
+
+@keyframes ptRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+}
