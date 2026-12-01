@@ -130,8 +130,24 @@
 }
 
 /* Narrow screens: the wordmark alone, centred. The links and booking button move to
-   the dock at the bottom of the screen (MobileDock). */
+   the dock at the bottom of the screen (MobileDock), so the header stops sticking and
+   scrolls away with the page. Sticky, the see-through band let page titles slide under
+   the wordmark, faded the text below it, and on iOS 26 Safari (which paints the page
+   under its floating address bar) ended in a hard blurred edge. */
 @media (max-width: 1060px) {
+  .header,
+  .header[data-hidden] {
+    --fade: 0px;
+    position: relative;
+    transform: none;
+    transition: none;
+  }
+
+  .header::before,
+  .header::after {
+    content: none;
+  }
+
   .nav {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -145,7 +161,7 @@
   }
 
   :global(html):has(.header):not(:has(.header:focus-within)) {
-    scroll-padding-top: 96px;
+    scroll-padding-top: 16px;
   }
 }
 

@@ -9,7 +9,9 @@
 .root {
   --p: 0;
   --dock-h: 60px;
-  --dock-gap: calc(16px + env(safe-area-inset-bottom, 0px));
+  /* Sits into the home-indicator safe area (about 34px on iPhones) rather than above it,
+     clearing the indicator by a few px; 12px off the edge where there is no inset. */
+  --dock-gap: max(12px, calc(env(safe-area-inset-bottom, 0px) - 8px));
   display: none;
 }
 

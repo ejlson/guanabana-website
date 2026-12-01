@@ -20,7 +20,8 @@
 
 @media (max-width: 1060px) {
   :root {
-    --dock-space: calc(92px + env(safe-area-inset-bottom, 0px));
+    /* Dock height (60) + its gap from the edge (MobileDock --dock-gap) + 16 clear above it. */
+    --dock-space: calc(76px + max(12px, calc(env(safe-area-inset-bottom, 0px) - 8px)));
   }
 }
 /* No padding under the page for the dock: the footer's flower band is decorative and
