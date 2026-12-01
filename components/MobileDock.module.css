@@ -1,0 +1,385 @@
+/* Phone navigation ("B · Thumb dock" board on the Guanabana mobile nav canvas):
+   an ink pill docked at the bottom of the screen and a plum sheet that rises above it.
+
+   --p is how open the sheet is, 0 to 1, written every frame by MobileDock's spring.
+   Everything that changes with the sheet reads it, so it all moves as one and follows
+   the finger when the sheet is dragged. Stacking: header 30, Christmas sticker 40,
+   scrim 43, sheet 44, dock 45, Christmas pop-up 60. */
+
+.root {
+  --p: 0;
+  --dock-h: 60px;
+  --dock-gap: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: none;
+}
+
+@media (max-width: 1060px) {
+  .root {
+    display: block;
+  }
+}
+
+/* ---------- The dock ---------- */
+
+.dock {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: var(--dock-gap);
+  z-index: 45;
+  display: flex;
+  gap: 6px;
+  max-width: 440px;
+  height: var(--dock-h);
+  margin-inline: auto;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--ink-deep);
+  box-shadow:
+    0 0 0 1px rgb(250 235 204 / 0.08),
+    0 12px 32px rgb(31 26 24 / 0.28);
+  font-family: var(--font-text), system-ui, sans-serif;
+  /* Rises in once, on load. */
+  animation: dockIn 0.7s var(--ease-out) 0.15s both;
+}
+
+@keyframes dockIn {
+  from {
+    transform: translateY(calc(100% + 40px));
+  }
+}
+
+.toggle,
+.food,
+.book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  /* Press feedback on touch-down, instant; release eases back. */
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.toggle:active,
+.food:active,
+.book:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
+}
+
+.toggle {
+  position: relative;
+  flex: 0 0 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: var(--brand-cream);
+  color: var(--ink-deep);
+  cursor: pointer;
+}
+
+/* Two lines of unequal length (the canvas icon) that turn into a cross as --p goes to 1. */
+.bar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 2.5px;
+  margin-top: -1.25px;
+  background: currentColor;
+}
+
+.bar:first-child {
+  width: 20px;
+  margin-left: -10px;
+  transform: translateY(calc((1 - var(--p)) * -4.5px)) rotate(calc(var(--p) * 45deg));
+}
+
+.bar:last-child {
+  width: calc(12px + var(--p) * 8px);
+  margin-left: calc(-2px - var(--p) * 8px);
+  transform: translateY(calc((1 - var(--p)) * 4.5px)) rotate(calc(var(--p) * -45deg));
+}
+
+.food {
+  flex: 1 1 0;
+  color: var(--brand-cream);
+}
+
+.food[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.book {
+  flex: 1.3 1 0;
+  background: var(--brand-orange);
+  color: var(--ink-deep);
+}
+
+.toggle:focus-visible,
+.food:focus-visible,
+.book:focus-visible {
+  outline: 3px solid var(--brand-cream);
+  outline-offset: 2px;
+}
+
+/* ---------- Scrim and sheet ---------- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 43;
+  background: rgb(31 26 24 / calc(var(--p) * 0.55));
+  -webkit-backdrop-filter: blur(calc(var(--p) * 3px));
+  backdrop-filter: blur(calc(var(--p) * 3px));
+  touch-action: none;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 44;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px));
+  margin-inline: auto;
+  padding: 10px 24px calc(var(--dock-h) + var(--dock-gap) + 24px);
+  overflow: hidden auto;
+  border-radius: 28px 28px 0 0;
+  background: var(--brand-plum);
+  color: var(--brand-cream);
+  box-shadow: 0 -12px 40px rgb(31 26 24 / 0.3);
+  font-family: var(--font-text), system-ui, sans-serif;
+  /* Too tall for the screen: its content scrolls natively and only the grabber row drags. */
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  will-change: transform;
+  transform: translate3d(0, 110%, 0);
+}
+
+/* Fits the screen: every vertical drag is ours (the sheet follows the finger); taps
+   still reach the links. */
+.sheet[data-fits],
+.grabber,
+.top {
+  touch-action: none;
+}
+
+.grabber {
+  align-self: center;
+  flex: none;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(250 235 204 / 0.45);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-salmon);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brand-cream);
+  cursor: pointer;
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each row arrives a beat after the one above as the sheet opens, and leaves in
+   reverse as it closes or is dragged down. */
+.links li,
+.tiles {
+  --t: clamp(0, calc((var(--p) - 0.3 - var(--i) * 0.07) * 3), 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 18px));
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  border-bottom: 1px solid rgb(250 235 204 / 0.2);
+  color: var(--brand-cream);
+  font-family: var(--font-display), serif;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+}
+
+.links li:last-child .link {
+  border-bottom: 0;
+}
+
+.linkLabel {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.link:active .linkLabel {
+  transform: translateX(6px);
+  transition-duration: 0.08s;
+}
+
+.link[aria-current="page"] .linkLabel {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 7px;
+}
+
+.arrow {
+  font-family: var(--font-text), sans-serif;
+  font-size: 20px;
+}
+
+.tag {
+  padding: 3px 7px;
+  background: var(--brand-orange);
+  color: var(--ink-deep);
+  font-family: var(--font-poster), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 68px;
+  padding: 10px;
+  border: 1.5px solid rgb(250 235 204 / 0.45);
+  color: var(--brand-cream);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.tile:active {
+  background: rgb(250 235 204 / 0.12);
+  transition-duration: 0.08s;
+}
+
+.tileLabel {
+  font-family: var(--font-poster), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tileValue {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.link:focus-visible,
+.tile:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--brand-cream);
+  outline-offset: 2px;
+}
+
+/* Short screens (small phones, landscape): tighter rows so the sheet still fits where it can. */
+@media (max-height: 700px) {
+  .sheet {
+    padding-bottom: calc(var(--dock-h) + var(--dock-gap) + 12px);
+  }
+
+  .link {
+    min-height: 48px;
+    font-size: 1.875rem;
+  }
+
+  .tiles {
+    margin-top: 12px;
+  }
+
+  .tile {
+    min-height: 60px;
+  }
+}
+
+/* Reduced motion: no slide-in for the dock and no stagger. The sheet itself fades in
+   place (MobileDock sets its opacity from the same spring). */
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    animation: none;
+  }
+
+  .links li,
+  .tiles {
+    --t: 1;
+  }
+
+  .toggle,
+  .food,
+  .book,
+  .linkLabel,
+  .tile {
+    transition: none;
+  }
+
+  .toggle:active,
+  .food:active,
+  .book:active,
+  .link:active .linkLabel {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .scrim {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -6,6 +6,13 @@ import { HERO_NAV_LEFT, HERO_NAV_RIGHT, Hero } from "@/components/Hero";
 import { HERO_PLANTS } from "@/lib/heroPlants";
 import { SITE } from "@/lib/site";
 
+/** Drop links that live in the phone dock (the root holding the "Open menu" toggle). */
+function withoutDock(els: HTMLElement[]) {
+  const toggle = screen.getByRole("button", { name: "Open menu" });
+  const dock = [...document.body.firstElementChild!.children].find((el) => el.contains(toggle))!;
+  return els.filter((el) => !dock.contains(el));
+}
+
 describe("Hero", () => {
   it("has one heading and the tagline", () => {
     render(<Hero />);
@@ -16,9 +23,14 @@ describe("Hero", () => {
 
   it("sends both booking buttons to OpenTable", () => {
     render(<Hero />);
-    const book = screen.getAllByRole("link", { name: /book a table/i });
+    const all = screen.getAllByRole("link", { name: /book a table/i });
+    // Header and hero CTA, plus the phone dock's plain link outside both.
+    expect(all).toHaveLength(3);
+    for (const link of all) expect(link).toHaveAttribute("href", SITE.bookingUrl);
+    const book = withoutDock(all);
     expect(book).toHaveLength(2);
-    for (const link of book) expect(link).toHaveAttribute("href", SITE.bookingUrl);
+    expect(screen.getByRole("banner")).toContainElement(book[0]);
+    expect(screen.getByRole("main")).toContainElement(book[1]);
   });
 
   it("reads each button label once, not twice", () => {
@@ -61,7 +73,8 @@ describe("Hero", () => {
 
   it("reads the booking label once and hides the rolled copy", () => {
     render(<Hero />);
-    const book = screen.getAllByRole("link", { name: "Book a table" });
+    // The dock's booking link is plain text with no rolled copy; the two rolled buttons are checked here.
+    const book = withoutDock(screen.getAllByRole("link", { name: "Book a table" }));
     expect(book).toHaveLength(2);
     for (const link of [...book, screen.getByRole("link", { name: "See the menu" })]) {
       const hidden = link.querySelectorAll('[aria-hidden="true"]');
@@ -173,7 +186,17 @@ describe("Hero landmarks", () => {
     expect(banner.tagName).toBe("HEADER");
     expect(container.firstElementChild).toBe(banner);
     expect(banner.contains(screen.getByRole("main"))).toBe(false);
-    expect(banner.nextElementSibling).toContainElement(screen.getByRole("main"));
+    // The hero wrapper (holding main) follows the header as a sibling; only the phone
+    // dock, which is fixed and must stay outside the transformed header, sits between.
+    const main = screen.getByRole("main");
+    const siblings = [...container.children];
+    const hero = siblings.find((el) => el.contains(main))!;
+    expect(hero).toBeDefined();
+    expect(siblings.indexOf(hero)).toBeGreaterThan(siblings.indexOf(banner));
+    const between = siblings.slice(siblings.indexOf(banner) + 1, siblings.indexOf(hero));
+    expect(between).toHaveLength(1);
+    expect(between[0]).toContainElement(screen.getByRole("button", { name: "Open menu" }));
+    expect(between[0].contains(main)).toBe(false);
     expect(banner).not.toHaveAttribute("data-hidden");
   });
 });
