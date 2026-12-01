@@ -23,6 +23,8 @@
     --dock-space: calc(92px + env(safe-area-inset-bottom, 0px));
   }
 }
+/* No padding under the page for the dock: the footer's flower band is decorative and
+   taller than the dock, so the dock floats over the plants and the links stay clear. */
 
 *,
 *::before,

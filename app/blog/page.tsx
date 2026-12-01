@@ -42,11 +42,13 @@ export default function BlogPage() {
                 <h1 className={s.title}>Blog</h1>
                 <Sprig />
               </div>
-              <p className={s.lede}>News from the restaurant: seasonal menus, the Island Roast, the people who drop in.</p>
-              <a className={`${btn.seed} ${s.book}`} href={SITE.bookingUrl}>
-                <Roll>Book a table</Roll>
-                <Seed />
-              </a>
+              <div className={s.ledeRow}>
+                <p className={s.lede}>Seasonal menus, the Island Roast and the people who drop in.</p>
+                <a className={`${btn.seed} ${s.book}`} href={SITE.bookingUrl}>
+                  <Roll>Book a table</Roll>
+                  <Seed />
+                </a>
+              </div>
             </div>
           }
         />
