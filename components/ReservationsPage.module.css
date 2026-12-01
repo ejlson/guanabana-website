@@ -1,0 +1,665 @@
+/* The reservations page: a cream page laid out like a booking slip. Title and OpenTable
+   button beside a plum ticket of opening hours; travel and allergen notices; the key
+   numbers as stamps on a plum band; the terms as a numbered sheet with a sticky contents
+   rail; a closing card on the palm-frond print. */
+
+.page {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--brand-cream);
+  color: var(--ink-deep);
+  --muted: #5a5450;
+  --rule: rgba(78, 99, 52, 0.3);
+  --gutter: clamp(20px, 6.9vw, 100px);
+}
+
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 100px;
+}
+
+.main a:focus-visible {
+  outline: 3px solid var(--brand-plum);
+  outline-offset: 4px;
+}
+
+.leaf {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+/* ---- Title, booking and the hours ticket ---- */
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.title {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(52px, 7.6vw, 110px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--brand-leaf);
+}
+
+.titleSprig {
+  position: absolute;
+  left: calc(100% + 0.2em);
+  bottom: 0.3em;
+  width: 1.5em;
+  height: 1em;
+}
+
+.lede {
+  max-width: 34em;
+  margin: 22px 0 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.lede a {
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.bookRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 32px;
+}
+
+.orCall {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.orCall a {
+  color: var(--ink-deep);
+  font-weight: 700;
+}
+
+.contactList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin: 44px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.contactList dt {
+  font-family: var(--font-poster), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-plum);
+}
+
+.contactList dd {
+  margin: 0;
+}
+
+.contactList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 18px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0% 1px no-repeat;
+  /* Whole addresses move to the next line rather than breaking, unless a phone is too narrow. */
+  word-break: keep-all;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.contactList a:hover {
+  background-size: 100% 1px;
+}
+
+/* The ticket: plum, with notched sides like a torn-off stub. */
+.ticket {
+  position: relative;
+  margin-top: 12px;
+  padding: 40px 36px 30px;
+  border-radius: 18px;
+  background: var(--brand-plum);
+  color: var(--brand-cream);
+  -webkit-mask:
+    radial-gradient(circle 14px at 0 62%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 62%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 14px at 0 62%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 62%, transparent 98%, #000) right / 51% 100% no-repeat;
+  transform: rotate(1.5deg);
+}
+
+.ticketSeal {
+  position: absolute;
+  right: 26px;
+  top: 26px;
+  width: 52px;
+  height: auto;
+  transform: rotate(8deg);
+}
+
+.ticketTitle {
+  margin: 0 0 18px;
+  /* Clear of the seal in the corner. */
+  padding-right: 64px;
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+
+.hours {
+  margin: 0;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(250, 235, 204, 0.35);
+  font-size: 16px;
+}
+
+.hoursRow dt {
+  font-weight: 700;
+}
+
+.hoursRow dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoursNote {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.ticketFoot {
+  margin: 22px 0 0;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ---- Travel and allergen notices ---- */
+
+.notices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: 90px;
+}
+
+.notice {
+  padding: 32px 32px 26px;
+  border: 2px solid var(--ink-deep);
+  border-radius: 18px;
+}
+
+.notice p {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.noticeTitle {
+  margin: 0 0 12px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.1;
+  color: var(--brand-leaf);
+}
+
+/* The allergen notice is the one that matters most: salmon field, hard ink shadow. */
+.allergen {
+  background: var(--brand-salmon);
+  box-shadow: 6px 6px 0 var(--ink-deep);
+}
+
+.allergen .noticeTitle {
+  color: var(--ink-deep);
+}
+
+.notice p.allergenLead {
+  font-weight: 700;
+  font-style: italic;
+  font-size: 19px;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target-min);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 100% 2px no-repeat;
+  transition: background-size 0.28s var(--ease-out);
+}
+
+.textLink svg {
+  rotate: 90deg;
+  width: 9px;
+  height: auto;
+}
+
+.textLink:hover {
+  background-size: 0% 2px;
+  background-position: 100% calc(50% + 0.8em);
+}
+
+/* ---- At a glance: stamps on plum ---- */
+
+.glance {
+  margin: 90px calc(-1 * var(--gutter)) 0;
+  padding: 56px var(--gutter) 64px;
+  background: var(--brand-plum);
+  color: var(--brand-cream);
+}
+
+.glanceTitle {
+  margin: 0 0 30px;
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px clamp(18px, 3vw, 44px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each number in a dashed ring, tipped a little this way or that. */
+.stamp {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  width: 168px;
+  aspect-ratio: 1;
+  padding: 18px;
+  border: 2px dashed rgba(250, 235, 204, 0.6);
+  border-radius: 50%;
+  text-align: center;
+  transform: rotate(-4deg);
+}
+
+.stamp:nth-child(even) {
+  transform: rotate(5deg);
+}
+
+.stampBig {
+  font-family: var(--font-poster), sans-serif;
+  font-size: 38px;
+  line-height: 1;
+  color: var(--brand-orange);
+}
+
+.stampSmall {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+/* ---- The terms sheet ---- */
+
+.terms {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: 32px clamp(40px, 6vw, 96px);
+  margin-top: 100px;
+}
+
+.termsHead {
+  grid-column: 1 / -1;
+  max-width: 46em;
+}
+
+.termsTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 1.05;
+  color: var(--brand-leaf);
+}
+
+.termsLede {
+  margin: 14px 0 0;
+  font-size: 18px;
+}
+
+.contents {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.contents a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--target-min);
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out), padding 0.28s var(--ease-out);
+}
+
+.contents a:hover {
+  padding-left: 6px;
+  color: var(--brand-plum);
+}
+
+.contentsNum {
+  font-family: var(--font-poster), sans-serif;
+  font-size: 13px;
+  color: var(--brand-plum);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.term {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 20px;
+  padding: 28px 0;
+  border-top: 2px solid var(--ink-deep);
+}
+
+.term:target .termTitle {
+  color: var(--brand-plum);
+}
+
+.termNum {
+  font-family: var(--font-poster), sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--brand-orange);
+}
+
+.termTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.15;
+  transition: color 0.3s var(--ease-out);
+}
+
+.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+}
+
+/* Seeds for bullets: "Nothing else is a dot." */
+.points li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.points li + li {
+  margin-top: 8px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 8px;
+  height: 12px;
+  background: var(--ink-deep);
+  clip-path: path("M4 0C6.3 2.7 8 5.7 8 8.1A4 4 0 0 1 0 8.1C0 5.7 1.7 2.7 4 0Z");
+}
+
+/* ---- Closing card ---- */
+
+.close {
+  margin-top: 100px;
+  padding: clamp(56px, 6vw, 80px) 20px;
+  border-radius: 24px;
+  background: url("/brand/palm-fronds-salmon.svg") center / cover;
+}
+
+.card {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 52px 44px 40px;
+  background: var(--brand-cream);
+  box-shadow: 0 16px 40px rgba(31, 26, 24, 0.18);
+  text-align: center;
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: url("/brand/vine-border-strip.svg") repeat-x left center / auto 100%;
+}
+
+.card::before {
+  top: 0;
+}
+
+.card::after {
+  bottom: 0;
+}
+
+.closeTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 3.4vw, 48px);
+  line-height: 1.05;
+  color: var(--brand-leaf);
+}
+
+.q {
+  font-style: italic;
+  color: var(--brand-plum);
+}
+
+.closeLede {
+  margin: 10px 0 18px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.closeContact {
+  margin: 0 0 28px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 21px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.closeContact a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.welcome {
+  margin: 26px 0 0;
+  font-style: italic;
+  font-size: 16px;
+}
+
+/* ---- Smaller screens ---- */
+
+@media (max-width: 1000px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .ticket {
+    max-width: 520px;
+  }
+
+  .terms {
+    grid-template-columns: 1fr;
+  }
+
+  /* No rail: the contents become a compact list above the sheet. */
+  .contents {
+    position: static;
+  }
+
+  .contents ol {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .contents li {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 700px) {
+  /* No room beside the word on a phone: the sprig stands in the empty space above
+     "ons" (x-height letters), clear of the wordmark above. */
+  .titleSprig {
+    left: auto;
+    right: 0;
+    bottom: 0.56em;
+    width: 1.25em;
+    height: 0.6em;
+  }
+
+  .lede {
+    font-size: 17px;
+  }
+
+  .contactList {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ticket {
+    padding: 34px 24px 24px;
+    transform: none;
+  }
+
+  .notices {
+    grid-template-columns: 1fr;
+    margin-top: 64px;
+  }
+
+  .notice {
+    padding: 26px 22px 20px;
+  }
+
+  .glance {
+    margin-top: 72px;
+  }
+
+  .stamp {
+    width: 140px;
+  }
+
+  .stampBig {
+    font-size: 32px;
+  }
+
+  .stampSmall {
+    font-size: 13px;
+  }
+
+  .terms {
+    margin-top: 72px;
+  }
+
+  .contents ol {
+    columns: 1;
+  }
+
+  .term {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .termNum {
+    font-size: 26px;
+  }
+
+  .points {
+    font-size: 16px;
+  }
+
+  .close {
+    margin: 80px calc(-1 * var(--gutter)) 0;
+    padding: 56px 16px;
+    border-radius: 0;
+  }
+
+  .card {
+    padding: 40px 22px 34px;
+  }
+}
+
+@media (hover: none) {
+  .textLink:hover {
+    background-size: 100% 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactList a,
+  .textLink,
+  .contents a,
+  .termTitle {
+    transition-duration: 1ms;
+  }
+}

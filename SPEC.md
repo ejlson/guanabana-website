@@ -23,6 +23,7 @@ Design system: Guanabana Design System. Graphics: Guanabana Website Graphics.
 - `/christmas` The Christmas set menu: how to book (email, phone), group terms, T&Cs.
 - `/blog` and `/blog/[slug]` Sanity posts plus the archive. Posts that link elsewhere (kind `link` or `press`) open the original.
 - `/gallery` The restaurant's photos from the current gallery, in a responsive grid with real alt text.
+- `/reservations` Everything from the old bookings page: Book on OpenTable, phone and emails, the bookings page's opening hours, travel note, allergen disclaimer and allergy PDF, and the full booking terms (table times, late arrival, changes, seating, cancellations, minimum spend, group size, cakes, children, payments, conduct). `/bookings` redirects here.
 - `/contact` Address, map link, getting here, opening hours, phone, emails, group-booking terms, Book a table, delivery links.
 - `404`.
 

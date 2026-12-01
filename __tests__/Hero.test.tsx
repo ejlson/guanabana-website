@@ -94,7 +94,7 @@ describe("Hero", () => {
     }
     const links = within(nav).getAllByRole("link");
     const names = links.slice(0, -1).map((a) => a.getAttribute("aria-label") ?? a.textContent?.trim());
-    expect(names).toEqual(["Menu", "Christmas", "Blog", "Guanabana home", "Gallery", "Contact us"]);
+    expect(names).toEqual(["Menu", "Christmas", "Blog", "Reservations", "Guanabana home", "Gallery", "Contact us"]);
     expect(links.at(-1)).toHaveAccessibleName("Book a table");
   });
 

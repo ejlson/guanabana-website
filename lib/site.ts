@@ -62,6 +62,7 @@ export const NAV_LEFT = [
   { href: "/menu", label: "Menu" },
   { href: "/christmas", label: "Christmas" },
   { href: "/blog", label: "Blog" },
+  { href: "/reservations", label: "Reservations" },
 ] as const;
 export const NAV_RIGHT = [
   { href: "/gallery", label: "Gallery" },
@@ -72,6 +73,7 @@ export const NAV = [
   { href: "/menu", label: "Menu" },
   { href: "/christmas", label: "Christmas" },
   { href: "/blog", label: "Blog" },
+  { href: "/reservations", label: "Reservations" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact us" },
 ] as const;
