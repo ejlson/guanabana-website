@@ -38,6 +38,23 @@ describe("Root layout", () => {
     expect(doc.getElementById("main")?.tagName).toBe("MAIN");
   });
 
+  it("renders the first-visit loader once, hidden from assistive tech, right after the skip link", () => {
+    const doc = renderLayout();
+    const loaders = doc.querySelectorAll("#intro-loader");
+    expect(loaders).toHaveLength(1);
+    expect(loaders[0].getAttribute("aria-hidden")).toBe("true");
+    // The loader's decision script sits between the skip link and the overlay, and nothing in it is focusable.
+    const skip = doc.body.firstElementChild!;
+    expect(skip.nextElementSibling?.tagName).toBe("SCRIPT");
+    expect(skip.nextElementSibling?.nextElementSibling).toBe(loaders[0]);
+    expect(loaders[0].querySelectorAll("a, button, input, [tabindex]")).toHaveLength(0);
+  });
+
+  it("does not set data-intro on <html> in the server markup (only the inline script may)", () => {
+    const doc = renderLayout();
+    expect(doc.documentElement.hasAttribute("data-intro")).toBe(false);
+  });
+
   it("embeds the restaurant JSON-LD, escaped so it cannot close the script tag", () => {
     const doc = renderLayout();
     const scripts = doc.querySelectorAll('script[type="application/ld+json"]');

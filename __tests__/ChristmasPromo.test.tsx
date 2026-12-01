@@ -9,8 +9,9 @@ import { SITE } from "@/lib/site";
 const IN_SEASON = new Date("2026-12-01T12:00:00Z");
 const OUT_OF_SEASON = new Date("2026-12-27T12:00:00Z");
 
-const mini = () => screen.getByRole("button", { name: "Christmas at Guanabana: see the offer" });
-const queryMini = () => screen.queryByRole("button", { name: "Christmas at Guanabana: see the offer" });
+const MINI_NAME = `${CHRISTMAS.title}, ${CHRISTMAS.price} a head: see the offer`;
+const mini = () => screen.getByRole("button", { name: MINI_NAME });
+const queryMini = () => screen.queryByRole("button", { name: MINI_NAME });
 const dialog = () => screen.getByRole("dialog", { name: CHRISTMAS.title });
 const queryDialog = () => screen.queryByRole("dialog");
 const closeButton = () => within(dialog()).getByRole("button", { name: "Close" });
@@ -148,6 +149,26 @@ describe("ChristmasPromo: opening by itself", () => {
     await advance(600);
     expect(dialog()).toBeInTheDocument();
   });
+
+  it.each(["play", "out"])(
+    "waits while the first-visit loader is showing (data-intro=%s), then opens once it is removed",
+    async (state) => {
+      const html = document.documentElement;
+      html.setAttribute("data-intro", state);
+      try {
+        await renderLive();
+        await advance(PROMO_DELAY_MS + 3000);
+        expect(queryDialog()).toBeNull();
+        expect(sessionStorage.getItem(CHRISTMAS_PROMO_KEY)).toBeNull();
+        html.removeAttribute("data-intro");
+        await advance(600);
+        expect(dialog()).toBeInTheDocument();
+        expect(sessionStorage.getItem(CHRISTMAS_PROMO_KEY)).toBe("1");
+      } finally {
+        html.removeAttribute("data-intro");
+      }
+    },
+  );
 
   it("does not open by itself when sessionStorage can't be read", async () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {

@@ -4,41 +4,266 @@
 
 /* ---------- The corner sticker that reopens the pop-up ---------- */
 
+/* An arched window (like the pop-up's photo arch): a palm in fairy lights on a plum night sky.
+   Hover (mouse only), about 600ms: the arch lifts with a small overshoot, the lights switch on
+   bottom to top, the palm sways, then the star pops and the sparkle twinkles. Leaving takes 200ms. */
 .mini {
   position: fixed;
   right: 32px;
   bottom: 32px;
   z-index: 40;
-  display: grid;
-  place-items: center;
-  width: 104px;
-  height: 104px;
+  display: flex;
+  flex-direction: column;
+  width: 108px;
+  height: 156px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--brand-salmon);
-  color: var(--ink-deep);
+  border-radius: 54px 54px 4px 4px;
+  background: var(--brand-cream);
+  color: #3f3a38;
   box-shadow:
     inset 0 0 0 2px var(--ink-deep),
     0 4px 0 var(--ink-deep);
-  font-family: var(--font-poster), sans-serif;
-  font-size: 15px;
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
-  rotate: -8deg;
   cursor: pointer;
-  transition: rotate 0.38s var(--ease-out), scale 0.38s var(--ease-out);
+  transition:
+    translate 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
 }
 
-.mini:hover {
-  rotate: 4deg;
-  scale: 1.05;
+/* Keeps the hover area under the pointer while the arch lifts, so it doesn't flicker at the bottom edge. */
+.mini::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -8px;
 }
 
 .mini:active {
-  scale: 0.94;
+  translate: 0 2px;
+  box-shadow:
+    inset 0 0 0 2px var(--ink-deep),
+    0 2px 0 var(--ink-deep);
+  transition-duration: 0.1s;
+}
+
+/* Plum sky with two layers of cream stars. */
+.miniSky {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 6px 6px 0;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background-color: var(--brand-plum);
+  background-image:
+    radial-gradient(circle, var(--brand-cream) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgb(250 235 204 / 0.55) 0 1px, transparent 1.5px);
+  background-size:
+    22px 22px,
+    15px 15px;
+  background-position:
+    4px 6px,
+    11px 13px;
+  box-shadow: inset 0 0 0 2px var(--ink-deep);
+}
+
+.tree {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: block;
+  width: 84px;
+  height: 84px;
+  translate: -50% 0;
+}
+
+/* Sways from the base of the trunk. */
+.palm {
+  transform-box: view-box;
+  transform-origin: 50px 84px;
+}
+
+.lights {
+  transition: filter 0.3s ease;
+}
+
+/* At rest the bulbs glow dimly, each on its own beat. --i counts up from the bottom of the trunk. */
+.bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.45;
+  animation: idle 2.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.35s);
+}
+
+/* Sits on the arch's top-right curve, over the frame. */
+.miniStar {
+  position: absolute;
+  top: 6px;
+  right: -4px;
+  z-index: 1;
+  display: block;
+  width: 34px;
+  height: 34px;
+  rotate: 14deg;
+  transition:
+    scale 0.2s var(--ease-out),
+    rotate 0.2s var(--ease-out);
+}
+
+/* Sits across the left edge, level with the palm's crown. */
+.miniSparkle {
+  position: absolute;
+  top: 46px;
+  left: -9px;
+  z-index: 1;
+  display: block;
+  width: 22px;
+  height: 22px;
+  transition:
+    scale 0.2s var(--ease-out),
+    rotate 0.2s var(--ease-out);
+}
+
+/* Only with a mouse: on touch a tap would leave the hover stuck on. */
+@media (hover: hover) and (pointer: fine) {
+  .mini:hover {
+    translate: 0 -4px;
+    box-shadow:
+      inset 0 0 0 2px var(--ink-deep),
+      0 8px 0 var(--ink-deep);
+    transition:
+      translate 0.4s var(--ease-overshoot),
+      box-shadow 0.4s var(--ease-overshoot);
+  }
+
+  /* 0–270ms: the lights switch on one by one, then keep glowing. */
+  .mini:hover .bulb {
+    animation:
+      switchOn 0.32s var(--ease-overshoot) both,
+      glow 1.2s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * 45ms), calc(var(--i) * 45ms + 0.4s);
+  }
+
+  .mini:hover .lights {
+    filter: drop-shadow(0 0 2px rgb(250 235 204 / 0.85));
+  }
+
+  .mini:hover .palm {
+    animation: sway 1.8s ease-in-out 0.1s infinite alternate;
+  }
+
+  /* ~300ms: the star pops once the lights reach the top; the sparkle twinkles just after. */
+  .mini:hover .miniStar {
+    scale: 1.15;
+    rotate: 20deg;
+    animation: starPop 0.55s var(--ease-overshoot) 0.3s both;
+  }
+
+  .mini:hover .miniSparkle {
+    scale: 1.1;
+    rotate: 45deg;
+    animation: sparkle 0.5s var(--ease-overshoot) 0.4s both;
+  }
+}
+
+.miniLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 0 6px;
+  padding: 7px 4px 9px;
+  border-top: 2px solid var(--ink-deep);
+  text-align: center;
+}
+
+.miniTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.miniPrice {
+  color: #a34e16;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes idle {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes switchOn {
+  from {
+    opacity: 0.45;
+    scale: 1;
+  }
+  55% {
+    opacity: 1;
+    scale: 1.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: -1.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes starPop {
+  0% {
+    scale: 1;
+    rotate: 14deg;
+  }
+  45% {
+    scale: 1.4;
+    rotate: -8deg;
+  }
+  75% {
+    scale: 1.08;
+    rotate: 26deg;
+  }
+  100% {
+    scale: 1.15;
+    rotate: 20deg;
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  40% {
+    scale: 1.6;
+    rotate: 45deg;
+  }
+  100% {
+    scale: 1.1;
+    rotate: 45deg;
+  }
 }
 
 .mini:focus-visible {
@@ -205,7 +430,8 @@
 .vine {
   display: block;
   height: 16px;
-  background: url("/brand/vine-border-strip.svg") repeat-x left center / auto 16px;
+  background: url("/brand/vine-border-strip.svg") repeat-x left center / auto
+    16px;
 }
 
 .actions {
@@ -221,7 +447,8 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) / 100% 2px no-repeat;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.8em) /
+    100% 2px no-repeat;
   font-size: 18px;
   font-weight: 700;
   text-decoration: none;
@@ -309,9 +536,45 @@
   .mini {
     right: 16px;
     bottom: 20px;
-    width: 84px;
-    height: 84px;
-    font-size: 12px;
+    width: 88px;
+    height: 128px;
+    border-radius: 44px 44px 4px 4px;
+  }
+
+  .miniSky {
+    margin: 5px 5px 0;
+  }
+
+  .tree {
+    width: 68px;
+    height: 68px;
+  }
+
+  .miniStar {
+    top: 4px;
+    right: -4px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .miniSparkle {
+    top: 38px;
+    left: -8px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .miniLabel {
+    margin: 0 5px;
+    padding: 5px 2px 7px;
+  }
+
+  .miniTitle {
+    font-size: 13px;
+  }
+
+  .miniPrice {
+    font-size: 9px;
   }
 
   .root {
@@ -405,13 +668,40 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mini,
+  .mini:hover,
+  .miniStar,
+  .miniSparkle,
+  .lights,
   .link {
     transition: none;
   }
 
-  .mini:hover {
-    rotate: -8deg;
+  .mini:hover,
+  .mini:active {
+    translate: none;
+  }
+
+  /* Lights fully on, nothing moves. */
+  .bulb,
+  .mini:hover .bulb {
+    animation: none;
+    opacity: 1;
+  }
+
+  .mini:hover .palm,
+  .mini:hover .miniStar,
+  .mini:hover .miniSparkle {
+    animation: none;
+  }
+
+  .mini:hover .miniStar {
     scale: none;
+    rotate: 14deg;
+  }
+
+  .mini:hover .miniSparkle {
+    scale: none;
+    rotate: none;
   }
 
   .veil,

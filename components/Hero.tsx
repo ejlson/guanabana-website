@@ -29,7 +29,7 @@ export function Hero() {
           </ul>
           <a className={s.brand} href="/" aria-label="Guanabana home">
             <img
-              src="/brand/guanabana-wordmark-boxed-cream.svg"
+              src="/brand/guanabana-wordmark-boxed-outline-cream.svg"
               alt=""
               width={346}
               height={71}

@@ -94,13 +94,13 @@ describe("Hero", () => {
     expect(img).toHaveAttribute("height");
   });
 
-  it("uses the boxed cream wordmark, sized to its viewBox", () => {
+  it("uses the cream outline wordmark (no fill), sized to its viewBox", () => {
     render(<Hero />);
     const img = screen.getByRole("link", { name: "Guanabana home" }).querySelector("img");
-    expect(img).toHaveAttribute("src", "/brand/guanabana-wordmark-boxed-cream.svg");
+    expect(img).toHaveAttribute("src", "/brand/guanabana-wordmark-boxed-outline-cream.svg");
     expect(img).toHaveAttribute("width", "346");
     expect(img).toHaveAttribute("height", "71");
-    expect(existsSync(join(process.cwd(), "public/brand/guanabana-wordmark-boxed-cream.svg"))).toBe(true);
+    expect(existsSync(join(process.cwd(), "public/brand/guanabana-wordmark-boxed-outline-cream.svg"))).toBe(true);
   });
 
   it("matches the wordmark's width/height to the SVG viewBox and keeps the link image-only", () => {

@@ -164,7 +164,7 @@
   border-radius: 6px;
 }
 
-/* Boxed cream wordmark: a cream panel already reads on the photo, so the shadow is soft. */
+/* Cream outline wordmark, no fill: the photo shows through the box, so the soft shadow keeps it legible. */
 .brand img {
   display: block;
   width: clamp(170px, 16vw, 230px);

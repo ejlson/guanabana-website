@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Gloock, Lilita_One, Source_Sans_3 } from "next/font/google";
 import { BookingButtonMotion } from "@/components/BookingButtonMotion";
+import { IntroLoader } from "@/components/IntroLoader";
 import { PageTransition } from "@/components/PageTransition";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { restaurantJsonLd } from "@/lib/seo";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <IntroLoader />
         <PageTransition>{children}</PageTransition>
         <SmoothScroll />
         <BookingButtonMotion />

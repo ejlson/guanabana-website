@@ -5,9 +5,9 @@ import s from "./PageTransition.module.css";
 
 /* The curtain that plays between pages (after the Kombu reference).
    Leaving: a plum screen with the wordmark in the middle swipes down from the top,
-   while the content under it drops a little and shrinks a little (parallax).
+   while the content under it eases down a touch and dims (parallax).
    Arriving: the screen carries on down and off the bottom, and the new page's
-   content eases in behind it.
+   content drops in from above behind it, following the swipe down.
 
    The site is static pages joined by plain links, so this works across full page loads:
    the controller stores that a transition is under way in sessionStorage, and the inline

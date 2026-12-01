@@ -1,0 +1,63 @@
+/* The first-visit loader. <html data-intro> drives it:
+   "play" shown, the G filling (set by the inline script before first paint)
+   "out"  the green fading away (INTRO_OUT_MS)
+   none   hidden */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1001; /* above the page curtain */
+  display: none;
+  place-items: center;
+  background: var(--brand-leaf);
+}
+
+:global(html[data-intro]) .intro {
+  display: grid;
+}
+
+:global(html[data-intro="out"]) .intro {
+  pointer-events: none;
+  animation: introOut 450ms ease both;
+}
+
+.mark {
+  width: clamp(76px, 8vw, 110px);
+  height: auto;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--brand-cream);
+  stroke-width: 0.45;
+}
+
+.fill {
+  fill: var(--brand-cream);
+}
+
+/* The cream rises from the bottom of the G like a glass filling. Units are the SVG's. */
+.level {
+  animation: introFill 900ms cubic-bezier(0.65, 0, 0.35, 1) 150ms both;
+}
+
+@keyframes introFill {
+  from {
+    transform: translateY(40px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes introOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none !important;
+  }
+}

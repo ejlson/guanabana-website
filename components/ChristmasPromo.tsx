@@ -1,9 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { CHRISTMAS } from "@/lib/christmas";
-import { CHRISTMAS_PHOTO, CHRISTMAS_PROMO_KEY, isPromoLive, PROMO_DELAY_MS } from "@/lib/christmasPromo";
+import {
+  CHRISTMAS_PHOTO,
+  CHRISTMAS_PROMO_KEY,
+  isPromoLive,
+  PROMO_DELAY_MS,
+} from "@/lib/christmasPromo";
 import { SITE } from "@/lib/site";
 import { btn, Roll, Seed } from "./Buttons";
 import s from "./ChristmasPromo.module.css";
@@ -15,8 +27,10 @@ const LEAVE_MS = 200;
 const RETRY_MS = 500;
 
 /** Another dialog (a phone nav menu, say) is open: the pop-up waits rather than stacking over it. */
-const otherDialogOpen = () => document.querySelector('[aria-modal="true"]') !== null;
-const reducedMotion = () => window.matchMedia?.(REDUCED_MOTION_QUERY).matches ?? false;
+const otherDialogOpen = () =>
+  document.querySelector('[aria-modal="true"]') !== null;
+const reducedMotion = () =>
+  window.matchMedia?.(REDUCED_MOTION_QUERY).matches ?? false;
 
 /** Remember that the pop-up has been seen this visit, so it doesn't open by itself again. */
 function markSeen() {
@@ -25,6 +39,131 @@ function markSeen() {
   } catch {
     // Storage blocked: opening once is still fine.
   }
+}
+
+/** Fairy-light bulbs wound round the palm trunk, bottom to top (the order they switch on): [cx, cy, colour]. */
+const BULBS: [number, number, string][] = [
+  [50, 80, "var(--brand-orange)"],
+  [53, 73, "var(--brand-salmon)"],
+  [49, 66, "var(--brand-cream)"],
+  [53, 59, "var(--brand-orange)"],
+  [47, 52, "var(--brand-salmon)"],
+  [50, 45, "var(--brand-cream)"],
+  [44, 38, "var(--brand-orange)"],
+];
+
+/** The sticker's picture: a palm in fairy lights with a star on top, on a snow-capped sand mound. */
+function IslandTree() {
+  const ink = "var(--ink-deep)";
+  return (
+    <svg className={s.tree} viewBox="0 0 90 90" focusable="false">
+      <path
+        d="M-4 92 Q 45 70 94 92 Z"
+        fill="var(--brand-salmon)"
+        stroke={ink}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M-4 92 Q 45 70 94 92 L94 97 Q 86 92 78 92 Q 74 96 70 92 Q 60 88 52 88 Q 46 92 40 88 Q 34 87 28 89 Q 22 94 16 91 Q 8 92 -4 97 Z"
+        fill="var(--brand-cream)"
+        stroke={ink}
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+      <g className={s.palm}>
+        <path
+          d="M50 84 Q 52 56 45 31"
+          fill="none"
+          stroke="#c7866a"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M50 84 Q 52 56 45 31"
+          fill="none"
+          stroke={ink}
+          strokeWidth="5"
+          strokeDasharray="1 5"
+          opacity="0.35"
+        />
+        <g stroke={ink} strokeWidth="1">
+          <path
+            d="M45 31 Q 26 18 8 34 Q 27 28 45 31 Z"
+            fill="var(--brand-leaf)"
+          />
+          <path
+            d="M45 31 Q 64 18 82 34 Q 63 28 45 31 Z"
+            fill="var(--brand-leaf)"
+          />
+          <path
+            d="M45 31 Q 34 16 20 18 Q 34 24 45 31 Z"
+            fill="var(--brand-sage)"
+          />
+          <path
+            d="M45 31 Q 56 16 70 18 Q 56 24 45 31 Z"
+            fill="var(--brand-sage)"
+          />
+          <path
+            d="M45 31 Q 30 30 22 46 Q 34 34 45 31 Z"
+            fill="var(--brand-leaf)"
+          />
+          <path
+            d="M45 31 Q 60 30 68 46 Q 56 34 45 31 Z"
+            fill="var(--brand-leaf)"
+          />
+        </g>
+        <path
+          d="M44 38 Q 52 44 47 50 Q 54 58 49 66 Q 55 72 50 80"
+          fill="none"
+          stroke={ink}
+          strokeWidth="0.8"
+        />
+        <g className={s.lights}>
+          {BULBS.map(([cx, cy, fill], i) => (
+            <circle
+              key={`${cx}-${cy}`}
+              className={s.bulb}
+              style={{ "--i": i } as CSSProperties}
+              cx={cx}
+              cy={cy}
+              r="2.4"
+              fill={fill}
+            />
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/** A cream four-point sparkle on the arch's left edge. */
+function ArchSparkle() {
+  return (
+    <svg className={s.miniSparkle} viewBox="0 0 24 24" focusable="false">
+      <polygon
+        points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"
+        fill="var(--brand-cream)"
+        stroke="var(--ink-deep)"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** The orange star perched on the arch's top-right edge. */
+function ArchStar() {
+  return (
+    <svg className={s.miniStar} viewBox="0 0 24 24" focusable="false">
+      <polygon
+        points="12,1.5 14.9,8.6 22.5,9 16.6,13.8 18.6,21.2 12,17 5.4,21.2 7.4,13.8 1.5,9 9.1,8.6"
+        fill="var(--brand-orange)"
+        stroke="var(--ink-deep)"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 /**
@@ -78,7 +217,11 @@ export function ChristmasPromo() {
     let timer = 0;
     const attempt = () => {
       if (seenRef.current) return; // Already opened from the sticker.
-      if (otherDialogOpen()) {
+      // Wait for another dialog, or for the first-visit loader (IntroLoader) to go.
+      if (
+        otherDialogOpen() ||
+        document.documentElement.hasAttribute("data-intro")
+      ) {
         timer = window.setTimeout(attempt, RETRY_MS);
         return;
       }
@@ -96,7 +239,11 @@ export function ChristmasPromo() {
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
     const focusables = () =>
-      Array.from(dialog?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
+      Array.from(
+        dialog?.querySelectorAll<HTMLElement>(
+          "a[href], button:not([disabled])",
+        ) ?? [],
+      );
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -133,13 +280,23 @@ export function ChristmasPromo() {
         type="button"
         className={s.mini}
         aria-haspopup="dialog"
-        aria-label="Christmas at Guanabana: see the offer"
+        aria-label={`${CHRISTMAS.title}, ${CHRISTMAS.price} a head: see the offer`}
         onClick={show}
       >
+        <span className={s.miniSky} aria-hidden="true">
+          <IslandTree />
+        </span>
         <span aria-hidden="true">
-          Island
-          <br />
-          Christmas
+          <ArchStar />
+          <ArchSparkle />
+        </span>
+        <span className={s.miniLabel} aria-hidden="true">
+          <span className={s.miniTitle}>
+            Island
+            <br />
+            Christmas
+          </span>
+          <span className={s.miniPrice}>{CHRISTMAS.price} a head</span>
         </span>
       </button>
 
@@ -155,12 +312,28 @@ export function ChristmasPromo() {
             aria-hidden={open ? undefined : "true"}
             inert={!open}
           >
-            <div className={s.veil} aria-hidden="true" onClick={() => close()} />
+            <div
+              className={s.veil}
+              aria-hidden="true"
+              onClick={() => close()}
+            />
             <div className={`${s.card} ${btn.onLight}`}>
               <div className={s.leaves} aria-hidden="true">
-                <img className={s.leafSalmon} src="/brand/leaf-salmon.svg" alt="" />
-                <img className={s.leafHeli} src="/brand/leaf-heliconia-orange.svg" alt="" />
-                <img className={s.leafSplit} src="/brand/leaf-banana-split-plum.svg" alt="" />
+                <img
+                  className={s.leafSalmon}
+                  src="/brand/leaf-salmon.svg"
+                  alt=""
+                />
+                <img
+                  className={s.leafHeli}
+                  src="/brand/leaf-heliconia-orange.svg"
+                  alt=""
+                />
+                <img
+                  className={s.leafSplit}
+                  src="/brand/leaf-banana-split-plum.svg"
+                  alt=""
+                />
               </div>
 
               <div className={s.media}>
@@ -172,7 +345,12 @@ export function ChristmasPromo() {
                     height={CHRISTMAS_PHOTO.height}
                   />
                 </div>
-                <img className={s.seal} src="/brand/guanabana-g-boxed-cream.svg" alt="" aria-hidden="true" />
+                <img
+                  className={s.seal}
+                  src="/brand/guanabana-g-boxed-cream.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
               </div>
 
               <div className={s.body}>
@@ -181,18 +359,29 @@ export function ChristmasPromo() {
                   {CHRISTMAS.title}
                 </h2>
                 <p className={s.price}>
-                  <b>{CHRISTMAS.price}</b> <span>a head · {CHRISTMAS.included.toLowerCase()}</span>
+                  <b>{CHRISTMAS.price}</b>{" "}
+                  <span>a head · {CHRISTMAS.included.toLowerCase()}</span>
                 </p>
                 <p className={s.text}>
-                  Starters, jerk-seasoned roasts with all the trimmings, island mains and desserts, all halal.{" "}
-                  <span className={s.wide}>For family, friends and office parties.</span>
+                  Starters, jerk-seasoned roasts with all the trimmings, island
+                  mains and desserts, all halal.{" "}
+                  <span className={s.wide}>
+                    For family, friends and office parties.
+                  </span>
                 </p>
                 <span className={s.vine} aria-hidden="true" />
                 <div className={s.actions}>
-                  <a className={btn.seed} href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className={btn.seed}
+                    href={SITE.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Roll>Book a table</Roll>
                     <Seed />{" "}
-                    <span className="visually-hidden">on OpenTable (opens in a new tab)</span>
+                    <span className="visually-hidden">
+                      on OpenTable (opens in a new tab)
+                    </span>
                   </a>
                   <a className={s.link} href="/christmas">
                     <span>See the Christmas menu</span>
@@ -201,14 +390,34 @@ export function ChristmasPromo() {
                 </div>
                 <p className={s.small}>
                   Pre-order only. For groups, email{" "}
-                  <a href={`mailto:${SITE.email.bookings}`}>{SITE.email.bookings}</a> or call{" "}
+                  <a href={`mailto:${SITE.email.bookings}`}>
+                    {SITE.email.bookings}
+                  </a>{" "}
+                  or call{" "}
                   <a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>.
                 </p>
               </div>
 
-              <button ref={closeRef} type="button" className={s.close} aria-label="Close" onClick={() => close()}>
-                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                  <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+              <button
+                ref={closeRef}
+                type="button"
+                className={s.close}
+                aria-label="Close"
+                onClick={() => close()}
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M2 2l12 12M14 2L2 14"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
             </div>
