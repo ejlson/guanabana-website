@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { btn, Roll, Seed } from "@/components/Buttons";
+import { btn, Roll } from "@/components/Buttons";
 import { MenuTabs } from "@/components/MenuTabs";
 import s from "@/components/MenuPage.module.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SITE } from "@/lib/site";
 import { DIET_LABEL, DRINKS, FAVOURITES, FOOD, MENU_NOTES, type MenuSection, PARTY, favouritePrice, menuPrice } from "@/lib/menu";
 
 export const metadata: Metadata = {
@@ -185,10 +184,6 @@ export default function MenuPage() {
                 <Leaf name="salmon" className={s.sprigD} w={72} rot={-42} />
               </span>
               <p className={s.key}>All meat halal · V vegetarian · VE vegan · Prices in pounds</p>
-              <a className={`${btn.seed} ${s.book}`} href={SITE.bookPage}>
-                <Roll>Book a table</Roll>
-                <Seed />
-              </a>
             </div>
           }
           panels={[

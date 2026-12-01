@@ -171,18 +171,6 @@
   border-radius: 8px;
 }
 
-/* The header hides its booking button below 1061px; this one stands in for it. */
-.book {
-  display: none;
-  margin-top: 22px;
-}
-
-@media (max-width: 1060px) {
-  .book {
-    display: inline-flex;
-  }
-}
-
 /* House favourites: arched photo cards. */
 /* The arches and their captions sit centred between the House favourites rule and
    the Full menu rule: equal space above the photos and below the longest caption. */
