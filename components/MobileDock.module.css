@@ -37,9 +37,8 @@
   padding: 6px;
   border-radius: 999px;
   background: var(--ink-deep);
-  box-shadow:
-    0 0 0 1px rgb(250 235 204 / 0.08),
-    0 12px 32px rgb(31 26 24 / 0.28);
+  /* A faint edge for dark sections; no drop shadow, so nothing fades out under the pill. */
+  box-shadow: 0 0 0 1px rgb(250 235 204 / 0.08);
   font-family: var(--font-text), system-ui, sans-serif;
   /* Rises in once, on load. */
   animation: dockIn 0.7s var(--ease-out) 0.15s both;
