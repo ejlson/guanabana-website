@@ -5,5 +5,11 @@
   "restaurant": "guanabana",
   "snapshot": "lib/posts.snapshot.json",
   "imageDir": "public/cms",
-  "imagePath": "/cms"
+  "imagePath": "/cms",
+  "menus": {
+    "ids": ["menu-guanabana-food", "menu-guanabana-drinks", "menu-guanabana-party"],
+    "party": "menu-guanabana-party",
+    "query": "*[_type == \"menu\" && _id in $ids]{ \"id\": _id, restaurant, title, setPrice, terms, sections[]{ title, subtitle, intro, priceLabel, items[]{ name, price, description, dietary, hide } } }",
+    "snapshot": "lib/menu.snapshot.json"
+  }
 }

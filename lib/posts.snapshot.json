@@ -1,6 +1,63 @@
 {
-  "pulledAt": "2026-12-01T11:42:42.800Z",
+  "pulledAt": "2026-12-01T14:51:24.394Z",
   "posts": [
+    {
+      "source": "cms",
+      "kind": "ours",
+      "slug": "christmas-the-guanabana-way",
+      "title": "Celebrate Christmas the Guanabana way",
+      "date": "2025-10-20",
+      "summary": "A Caribbean Christmas on Kentish Town Road: jerk smoke, island music and a festive set menu for family, friends and office parties.",
+      "author": "The Maginhawa Group",
+      "category": "Christmas",
+      "image": {
+        "src": "/cms/0c1bb1de9342a0e5a15ec6ca71fe90a766e0cad0.webp",
+        "width": 1500,
+        "height": 2666,
+        "alt": "Guests celebrating under the skylight in the dining room"
+      },
+      "body": [
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "When the air turns crisp and London starts to sparkle, there's one place where Christmas feels a little warmer, the food a little bolder, and the party never really stops: Guanabana."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "Tucked along Kentish Town Road, our halal-friendly Caribbean and Latin restaurant has been bringing tropical comfort to London since 2007. Every December the room becomes a festive escape, with jerk smoke in the air and island music lifting the mood."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "This year, celebrate Christmas Caribbean-style with a feast that brings family, friends and workmates together under one roof."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "See the "
+            },
+            {
+              "text": "Island Christmas set menu",
+              "href": "/christmas"
+            },
+            {
+              "text": " and how to book."
+            }
+          ]
+        }
+      ]
+    },
     {
       "source": "cms",
       "kind": "link",
@@ -16,6 +73,211 @@
         "alt": ""
       },
       "body": []
+    },
+    {
+      "source": "cms",
+      "kind": "ours",
+      "slug": "ramadan-at-guanabana",
+      "title": "Ramadan at Guanabana",
+      "date": "2024-03-11",
+      "summary": "The Island Roast served every day of Ramadan, mocktails made for iftar, a donation from every plate, and a quiet space to pray.",
+      "author": "The Maginhawa Group",
+      "category": "Ramadan",
+      "image": {
+        "src": "/cms/fc6f47ab6748706590db0be38de6c0eab58b0919.webp",
+        "width": 1500,
+        "height": 843,
+        "alt": "Guanabana's Ramadan Roast poster with watermelon illustrations"
+      },
+      "body": [
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "Ramadan is a month of fasting from dawn to sunset, reflection and charity. Each day begins with suhoor before dawn and ends with iftar after sunset, and the month closes with the celebration of Eid ul-Fitr."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "In the spirit of the month, we served our Ramadan Roast (the Island Roast) every day, with oak-smoked jerk chicken, jerk gravy and slow-roasted beef. It's the roast The Infatuation, Hot Dinners and TopJaw have all written about."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "Alongside it we made mocktails for iftar: the Guana-Colada, the Barbados Spritz and the Mojito Mocktailo. For every plate and mocktail sold, we donated to Friends of Al-Aqsa and the World Food Programme."
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "A space for prayer"
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "During Ramadan we keep a dedicated prayer space for guests. Ask any of the team and we'll show you to it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "cms",
+      "kind": "ours",
+      "slug": "mothers-day-at-guanabana",
+      "title": "Celebrating Mother's Day at Guanabana",
+      "date": "2024-02-22",
+      "summary": "An Island Roast for Mother's Day 2024, with a chocolate caramel tart on the house for every mum, baked by our sister bakery.",
+      "author": "The Maginhawa Group",
+      "category": "Events",
+      "image": {
+        "src": "/cms/f40a84c686e02f211c6c58ce368f955d65c15a1f.webp",
+        "width": 1500,
+        "height": 843,
+        "alt": "Illustrated Mother's Day poster of a mother with her three children"
+      },
+      "body": [
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "On Sunday 10 March 2024 we set the day aside to celebrate the women who raised us."
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "A feast from the heart"
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "Our Caribbean Island Roast led the menu, with a choice of oak-smoked jerk chicken or our jerk chicken alfredo."
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "Something sweet"
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "Every mum dining with us that day got a chocolate caramel tart on the house: silky chocolate ganache and caramel in a shortbread crust with crème fraîche, baked by our sister company Panadera Bakery."
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "Celebrating at home"
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "For anyone celebrating at home, our menu was also on Deliveroo and Uber Eats."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "cms",
+      "kind": "ours",
+      "slug": "the-island-roast",
+      "title": "The Island Roast, as featured by The Infatuation and Hot Dinners",
+      "date": "2023-12-12",
+      "summary": "Our Caribbean roast dinner: oak-smoked jerk chicken, slow-roasted beef and jerk gravy, all halal, and loved by The Infatuation and Hot Dinners.",
+      "author": "The Maginhawa Group",
+      "category": "Kitchen",
+      "image": {
+        "src": "/cms/80c212b0f11a5088bd711183f10d8db765f599fe.webp",
+        "width": 1500,
+        "height": 1200,
+        "alt": "The Island Roast: sliced beef, Yorkshire pudding, plantain and jerk gravy"
+      },
+      "body": [
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "Our Island Roast puts the flavours of the Caribbean into a London roast dinner. The Infatuation and Hot Dinners both picked it out."
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "What's on the plate"
+        },
+        {
+          "t": "ul",
+          "items": [
+            [
+              {
+                "text": "Oak-smoked jerk chicken. ",
+                "bold": true
+              },
+              {
+                "text": "The oak smoke gives a deep, smoky edge to the jerk marinade."
+              }
+            ],
+            [
+              {
+                "text": "Jerk gravy. ",
+                "bold": true
+              },
+              {
+                "text": "Our signature jerk seasoning runs through the whole plate."
+              }
+            ],
+            [
+              {
+                "text": "Roast beef. ",
+                "bold": true
+              },
+              {
+                "text": "Seasoned and slow-roasted until tender."
+              }
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "A halal roast for everyone"
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "All our meat is halal, so everyone at the table can share the same roast."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "spans": [
+            {
+              "text": "The Island Roast is served on Saturdays and Sundays. "
+            },
+            {
+              "text": "See the menu",
+              "href": "/menu#island-roast"
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
