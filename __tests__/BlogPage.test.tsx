@@ -5,10 +5,10 @@ import { describe, expect, it } from "vitest";
 import BlogPage, { metadata } from "@/app/blog/page";
 import PostPage, { generateMetadata, generateStaticParams } from "@/app/blog/[slug]/page";
 import { BlogStories } from "@/components/BlogStories";
-import { ARCHIVE, PAGED_POSTS, POSTS, type Post, formatDate, isPoster, isVideo, nextPost, postCategory, postCta, postHref, readMinutes } from "@/lib/blog";
+import { PAGED_POSTS, POSTS, type Post, formatDate, isPoster, isVideo, nextPost, postCategory, postCta, postHref, readMinutes } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 
-const post = (over: Partial<Post>): Post => ({ ...ARCHIVE[0], category: undefined, ...over });
+const post = (over: Partial<Post>): Post => ({ ...PAGED_POSTS[0], category: undefined, ...over });
 
 describe("blog helpers", () => {
   it("gives every post its own slug", () => {
@@ -285,7 +285,7 @@ describe("BlogStories", () => {
   it("shows the author beside the lead story's date when there is one", () => {
     render(<BlogStories posts={[story("a", { author: "Chef" }), story("b", { author: undefined })]} intro={null} />);
     const lead = screen.getAllByRole("article")[0];
-    expect(lead).toHaveTextContent(`${formatDate(ARCHIVE[0].date)} · Chef`);
+    expect(lead).toHaveTextContent(`${formatDate(PAGED_POSTS[0].date)} · Chef`);
   });
 
   it("offers the Christmas menu only when the lead story is about Christmas", () => {

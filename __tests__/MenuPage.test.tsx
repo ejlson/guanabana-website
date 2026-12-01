@@ -134,7 +134,7 @@ describe("Menu page", () => {
   });
 
   it("opens the party panel from a link to a party course", () => {
-    history.replaceState(null, "", "/menu#party-roast");
+    history.replaceState(null, "", "/menu#party-or-the-island-roast");
     render(<MenuPage />);
     expect(screen.getByRole("tab", { name: "Party" })).toHaveAttribute("aria-selected", "true");
   });
