@@ -219,6 +219,31 @@ describe("BookingButtonMotion", () => {
       expect(button.style.getPropertyValue("--fy")).toBe("");
     });
 
+    it("pours on the flesh button and a data-ink-pour look-alike too, without the magnet", () => {
+      const view = render(
+        <>
+          <a href="/menu" className={btn.flesh} data-testid="flesh">
+            <Roll>See the menu</Roll>
+          </a>
+          <button type="submit" data-ink-pour data-testid="send">
+            <span>Send enquiry</span>
+          </button>
+          <BookingButtonMotion />
+        </>,
+      );
+      for (const id of ["flesh", "send"]) {
+        const el = view.getByTestId(id);
+        stubBox(el);
+        fireEvent.pointerOver(el.firstElementChild!, { clientX: 300, clientY: 128, relatedTarget: document.body });
+        expect(el.style.getPropertyValue("--fx")).toBe("100%");
+        expect(el.style.getPropertyValue("--fy")).toBe("50%");
+        move(CENTRE.x, CENTRE.y);
+        flushFrames();
+        expect(isMagnet(el)).toBe(false);
+        expect(el.style.translate).toBe("");
+      }
+    });
+
     it("still records the crossing for touch (the ink is CSS hover, not the magnet)", () => {
       const { button } = renderButton();
       fireEvent.pointerOver(button, { clientX: 200, clientY: 100, pointerType: "touch", relatedTarget: document.body });

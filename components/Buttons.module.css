@@ -134,7 +134,7 @@
   box-shadow: 0 4px 0 var(--ink-deep);
 }
 
-/* Secondary: a cream ring on dark ground; the cream "flesh" rises inside on hover. */
+/* Secondary: a cream ring on dark ground; the cream "flesh" pours in on hover. */
 .fleshBtn {
   position: relative;
   isolation: isolate;
@@ -153,15 +153,20 @@
   transition: color 0.3s ease;
 }
 
+/* The same pour as the booking button: BookingButtonMotion sets --fx / --fy here too. */
 .fleshBtn::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: var(--fy, 50%);
+  left: var(--fx, 50%);
   z-index: -1;
+  width: 240%;
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: var(--brand-cream);
-  transform: scaleY(0);
-  transform-origin: 50% 100%;
-  transition: transform 0.42s var(--ease-out);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.52s var(--ease-out);
+  pointer-events: none;
 }
 
 .fleshBtn:hover {
@@ -169,7 +174,7 @@
 }
 
 .fleshBtn:hover::before {
-  transform: scaleY(1);
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .fleshBtn:active {
@@ -238,7 +243,7 @@
   }
 
   .fleshBtn:hover::before {
-    transform: scaleY(0);
+    transform: translate(-50%, -50%) scale(0);
   }
 }
 
@@ -246,19 +251,20 @@
   .rollInner,
   .seed,
   .seedBtn,
-  .fleshBtn,
-  .fleshBtn::before {
+  .fleshBtn {
     transition-duration: 1ms;
   }
 
   /* The ink fades in place instead of spreading; the script leaves the magnet off. */
-  .seedBtn::before {
+  .seedBtn::before,
+  .fleshBtn::before {
     opacity: 0;
     transform: translate(-50%, -50%) scale(1);
     transition: opacity 0.15s linear;
   }
 
-  .seedBtn:hover::before {
+  .seedBtn:hover::before,
+  .fleshBtn:hover::before {
     opacity: 1;
   }
 }
