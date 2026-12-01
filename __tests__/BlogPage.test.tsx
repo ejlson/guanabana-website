@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import BlogPage, { metadata } from "@/app/blog/page";
 import PostPage, { generateMetadata, generateStaticParams } from "@/app/blog/[slug]/page";
 import { BlogStories } from "@/components/BlogStories";
-import { ARCHIVE, PAGED_POSTS, POSTS, type Post, formatDate, isPoster, postCategory, postCta, postHref } from "@/lib/blog";
+import { ARCHIVE, PAGED_POSTS, POSTS, type Post, formatDate, isPoster, isVideo, nextPost, postCategory, postCta, postHref, readMinutes } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 
 const post = (over: Partial<Post>): Post => ({ ...ARCHIVE[0], category: undefined, ...over });
@@ -37,6 +37,12 @@ describe("blog helpers", () => {
     expect(postCta(post({ kind: "press", url: "https://example.com/x" }))).toEqual({ label: "Read the article", external: true });
   });
 
+  it("knows a video link by its host, whatever its category", () => {
+    expect(isVideo(post({ kind: "link", url: "https://www.tiktok.com/@x/video/1", category: "Kitchen" }))).toBe(true);
+    expect(isVideo(post({ kind: "ours", category: "Video" }))).toBe(false);
+    expect(isVideo(post({ kind: "press", url: "https://example.com/x" }))).toBe(false);
+  });
+
   it("treats wide images as posters and the rest as photos", () => {
     expect(isPoster(post({ image: { src: "/x", width: 1500, height: 843, alt: "" } }))).toBe(true);
     expect(isPoster(post({ image: { src: "/x", width: 1500, height: 1200, alt: "" } }))).toBe(false);
@@ -61,6 +67,21 @@ describe("blog helpers", () => {
     expect(postHref(post({ kind: "ours", slug: "abc", url: "https://example.com" }))).toBe("/blog/abc");
     expect(postHref(post({ kind: "press", url: "https://example.com/a" }))).toBe("https://example.com/a");
     expect(postHref(post({ kind: "link", url: undefined }))).toBe("/blog");
+  });
+});
+
+describe("read time and next story", () => {
+  it("counts a body at 200 words a minute, never under one minute", () => {
+    expect(readMinutes([])).toBe(1);
+    const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
+    expect(readMinutes([{ t: "p", spans: [{ text: words(400) }] }])).toBe(2);
+    expect(readMinutes([{ t: "h2", text: words(300) }, { t: "ul", items: [[{ text: words(300) }]] }])).toBe(3);
+  });
+
+  it("steps to the next older story and wraps to the newest", () => {
+    expect(nextPost(PAGED_POSTS[0].slug)).toBe(PAGED_POSTS[1]);
+    expect(nextPost(PAGED_POSTS.at(-1)!.slug)).toBe(PAGED_POSTS[0]);
+    expect(nextPost("nope")).toBeUndefined();
   });
 });
 
@@ -118,22 +139,10 @@ describe("Blog page", () => {
     }
   });
 
-  it("filters by category and goes back to all", () => {
+  it("has no category filter", () => {
     render(<BlogPage />);
-    const chips = within(screen.getByRole("group", { name: "Show stories about" })).getAllByRole("button");
-    expect(chips.map((c) => c.textContent)).toEqual(["All", ...new Set(POSTS.map(postCategory))]);
-    expect(chips[0]).toHaveAttribute("aria-pressed", "true");
-
-    fireEvent.click(screen.getByRole("button", { name: "Ramadan" }));
-    expect(screen.getByRole("button", { name: "Ramadan" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "false");
-    const ramadan = POSTS.filter((p) => postCategory(p) === "Ramadan");
-    expect(screen.getAllByRole("article")).toHaveLength(ramadan.length);
-    expect(screen.getByRole("heading", { level: 2, name: ramadan[0].title })).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "More stories" })).toBeNull();
-
-    fireEvent.click(screen.getByRole("button", { name: "All" }));
-    expect(screen.getAllByRole("article")).toHaveLength(POSTS.length);
+    expect(screen.queryByRole("group", { name: "Show stories about" })).toBeNull();
+    expect(within(screen.getByRole("main")).queryAllByRole("button")).toHaveLength(0);
   });
 
   it("offers the Christmas menu beside a Christmas lead story only", () => {
@@ -142,8 +151,6 @@ describe("Blog page", () => {
     const christmas = within(lead).queryByRole("link", { name: "Christmas menu" });
     if (postCategory(POSTS[0]) === "Christmas") expect(christmas).toHaveAttribute("href", "/christmas");
     else expect(christmas).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Kitchen" }));
-    expect(screen.queryByRole("link", { name: "Christmas menu" })).toBeNull();
   });
 
   it("links to Instagram and to OpenTable", () => {
@@ -202,6 +209,19 @@ describe("Post pages", () => {
     expect(ld).toMatchObject({ "@type": "BlogPosting", headline: p.title, datePublished: p.date });
   });
 
+  it("show the read time, link to the next story and offer a booking", async () => {
+    const p = PAGED_POSTS[0];
+    render(await PostPage({ params: Promise.resolve({ slug: p.slug }) }));
+    expect(screen.getByRole("article")).toHaveTextContent(`${readMinutes(p.body)} min read`);
+    const next = nextPost(p.slug)!;
+    const region = screen.getByRole("region", { name: "Next story" });
+    expect(within(region).getByRole("link")).toHaveAttribute("href", `/blog/${next.slug}`);
+    expect(within(region).getByRole("link")).toHaveTextContent(next.title);
+    const book = screen.getAllByRole("link", { name: "Book a table" });
+    expect(book.length).toBeGreaterThan(0);
+    for (const b of book) expect(b).toHaveAttribute("href", SITE.bookingUrl);
+  });
+
   it("renders links, bold text and lists from the body", async () => {
     const roast = PAGED_POSTS.find((p) => p.slug === "the-island-roast")!;
     render(await PostPage({ params: Promise.resolve({ slug: roast.slug }) }));
@@ -219,42 +239,39 @@ describe("BlogStories", () => {
     render(<BlogStories posts={[story("a", { category: "Kitchen" })]} intro={null} />);
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(screen.queryByRole("region", { name: "More stories" })).toBeNull();
-    const chips = within(screen.getByRole("group", { name: "Show stories about" })).getAllByRole("button");
-    expect(chips.map((c) => c.textContent)).toEqual(["All", "Kitchen"]);
   });
 
-  it("renders no stories and only the All chip when there are no posts", () => {
+  it("renders only the intro when there are no posts", () => {
     render(<BlogStories posts={[]} intro={<p>Intro</p>} />);
     expect(screen.getByText("Intro")).toBeInTheDocument();
     expect(screen.queryAllByRole("article")).toHaveLength(0);
-    expect(within(screen.getByRole("group", { name: "Show stories about" })).getAllByRole("button").map((c) => c.textContent)).toEqual(["All"]);
   });
 
-  it("filters to a single category and shows only its stories", () => {
+  it("links video and press stories to where they point", () => {
     const posts = [
-      story("a", { category: "Kitchen" }),
-      story("b", { kind: "link", url: "https://www.tiktok.com/@x/video/1" }),
-      story("c", { category: "Kitchen" }),
-      story("d", { kind: "press", url: "https://example.com/d", outlet: "The Paper" }),
+      story("a", { kind: "link", url: "https://www.tiktok.com/@x/video/1" }),
+      story("b", { category: "Kitchen" }),
+      story("c", { kind: "press", url: "https://example.com/c", outlet: "The Paper" }),
     ];
     render(<BlogStories posts={posts} intro={null} />);
-    expect(within(screen.getByRole("group", { name: "Show stories about" })).getAllByRole("button").map((c) => c.textContent)).toEqual(["All", "Kitchen", "Video", "Press"]);
-
-    fireEvent.click(screen.getByRole("button", { name: "Video" }));
-    expect(screen.getAllByRole("article")).toHaveLength(1);
-    const lead = screen.getByRole("heading", { level: 2, name: "Story b" }).closest("article")!;
+    const lead = screen.getByRole("heading", { level: 2, name: "Story a" }).closest("article")!;
     expect(lead).toHaveTextContent("Latest · Video");
-    const cta = within(lead).getByRole("link", { name: "Watch on TikTok: Story b" });
+    const cta = within(lead).getByRole("link", { name: "Watch on TikTok: Story a" });
     expect(cta).toHaveAttribute("href", "https://www.tiktok.com/@x/video/1");
     expect(cta).toHaveTextContent("↗");
+    expect(within(screen.getByRole("region", { name: "More stories" })).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Story b", "Story c"]);
+    expect(screen.getByRole("link", { name: "Read in The Paper: Story c" })).toHaveAttribute("href", "https://example.com/c");
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: "Kitchen" }));
-    expect(screen.getAllByRole("article")).toHaveLength(2);
-    expect(screen.getByRole("heading", { level: 2, name: "Story a" })).toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "More stories" })).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Story c"]);
-
-    fireEvent.click(screen.getByRole("button", { name: "Press" }));
-    expect(screen.getByRole("link", { name: "Read in The Paper: Story d" })).toHaveAttribute("href", "https://example.com/d");
+  it("puts a Latest badge on the lead picture and a play badge on videos only", () => {
+    const { container } = render(
+      <BlogStories posts={[story("a", { category: "Kitchen" }), story("b", { kind: "link", url: "https://www.tiktok.com/@x/video/1" })]} intro={null} />,
+    );
+    const pics = [...container.querySelectorAll("article a[aria-hidden]")];
+    expect(pics[0]).toHaveTextContent("Latest");
+    expect(pics[0].querySelector("svg")).toBeNull();
+    expect(pics[1]).not.toHaveTextContent("Latest");
+    expect(pics[1].querySelector("svg")).not.toBeNull();
   });
 
   it("files an uncategorised link post under News and links it back to the blog when it has no url", () => {
@@ -271,10 +288,13 @@ describe("BlogStories", () => {
     expect(lead).toHaveTextContent(`${formatDate(ARCHIVE[0].date)} · Chef`);
   });
 
-  it("offers the Christmas menu when the filtered lead story is about Christmas", () => {
+  it("offers the Christmas menu only when the lead story is about Christmas", () => {
     render(<BlogStories posts={[story("a", { category: "Kitchen" }), story("b", { category: "Christmas" })]} intro={null} />);
     expect(screen.queryByRole("link", { name: "Christmas menu" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Christmas" }));
+  });
+
+  it("puts the Christmas menu beside a Christmas lead story", () => {
+    render(<BlogStories posts={[story("b", { category: "Christmas" }), story("a", { category: "Kitchen" })]} intro={null} />);
     expect(screen.getByRole("link", { name: "Christmas menu" })).toHaveAttribute("href", "/christmas");
   });
 });

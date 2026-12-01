@@ -1,7 +1,5 @@
-"use client";
-
-import { type ReactNode, useState } from "react";
-import { formatDate, isPoster, type Post, postCategory, postCta, postHref } from "@/lib/blog";
+import type { ReactNode } from "react";
+import { formatDate, isPoster, isVideo, type Post, postCategory, postCta, postHref } from "@/lib/blog";
 import { btn, Roll, Seed } from "./Buttons";
 import s from "./BlogPage.module.css";
 
@@ -23,8 +21,9 @@ function Cta({ post }: { post: Post }) {
   );
 }
 
-/** The picture repeats the call to action's link, so it is skipped by keyboard and screen readers. */
-function Picture({ post, className }: { post: Post; className: string }) {
+/** The picture repeats the call to action's link, so it is skipped by keyboard and screen readers.
+    The lead's picture carries a "Latest" badge on phones; a video's carries a play badge. */
+function Picture({ post, className, latest }: { post: Post; className: string; latest?: boolean }) {
   return (
     <a className={`${s.frame} ${className}`} href={postHref(post)} tabIndex={-1} aria-hidden="true">
       <img
@@ -35,38 +34,37 @@ function Picture({ post, className }: { post: Post; className: string }) {
         height={post.image.height}
         decoding="async"
       />
+      {latest && <span className={s.badge}>Latest</span>}
+      {isVideo(post) && (
+        <span className={s.play}>
+          <svg width="14" height="14" viewBox="0 0 14 14">
+            <path d="M3 1.5v11l9-5.5z" fill="currentColor" />
+          </svg>
+        </span>
+      )}
     </a>
   );
 }
 
 const meta = (post: Post) => [formatDate(post.date), post.author].filter(Boolean).join(" · ");
 
-/** The page intro beside the filter chips, the latest story large, then the rest as cards (rows on phones). */
+/** The page intro, the latest story large, then the rest as cards (rows on phones). */
 export function BlogStories({ posts, intro }: { posts: Post[]; intro: ReactNode }) {
-  const categories = [...new Set(posts.map(postCategory))];
-  const [filter, setFilter] = useState<string | null>(null);
-  const shown = filter ? posts.filter((p) => postCategory(p) === filter) : posts;
-  const [lead, ...rest] = shown;
+  const [lead, ...rest] = posts;
   const extra = lead && CATEGORY_LINK[postCategory(lead)];
 
   return (
     <>
-      <div className={s.head}>
-        {intro}
-        <div className={s.chips} role="group" aria-label="Show stories about">
-          {[null, ...categories].map((c) => (
-            <button key={c ?? "all"} type="button" className={s.chip} aria-pressed={filter === c} onClick={() => setFilter(c)}>
-              {c ?? "All"}
-            </button>
-          ))}
-        </div>
-      </div>
+      <div className={s.head}>{intro}</div>
 
       {lead && (
         <article className={s.lead} aria-labelledby={`story-${lead.slug}`}>
-          <Picture post={lead} className={s.leadFrame} />
+          <Picture post={lead} className={s.leadFrame} latest />
           <div>
-            <p className={s.kick}>Latest · {postCategory(lead)}</p>
+            <p className={s.kick}>
+              <span className={s.latestWord}>Latest · </span>
+              {postCategory(lead)}
+            </p>
             <h2 id={`story-${lead.slug}`} className={s.leadTitle}>
               {lead.title}
             </h2>
