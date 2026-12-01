@@ -70,9 +70,8 @@
   text-decoration-thickness: 2px;
 }
 
-.order img {
+.order svg {
   flex: none;
-  border-radius: 5px;
 }
 
 /* The leaf sprig beside the title, placed as on the board. */

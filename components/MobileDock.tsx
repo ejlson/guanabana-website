@@ -13,6 +13,7 @@ import {
   SPRING_TAP,
   SpringDriver,
 } from "@/lib/spring";
+import { DeliverooMark } from "./DeliverooMark";
 import s from "./MobileDock.module.css";
 
 /** Seasonal tags beside a link in the sheet. */
@@ -281,7 +282,7 @@ export function MobileDock({ current }: { current?: string }) {
               <a className={s.tile} href={DELIVEROO.url}>
                 <span className={s.tileLabel}>Delivery</span>
                 <span className={`${s.tileValue} ${s.tileIconValue}`}>
-                  <img src={DELIVEROO.icon} alt="" aria-hidden="true" width={18} height={18} />
+                  <DeliverooMark size={16} />
                   {DELIVEROO.name}
                 </span>
               </a>

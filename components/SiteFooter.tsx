@@ -3,6 +3,7 @@ import { FOOTER_PLANTS } from "@/lib/footerPlants";
 import { hoursRows } from "@/lib/hours";
 import { DELIVEROO, NAV_LEFT, NAV_RIGHT, SITE } from "@/lib/site";
 import { btn, Roll, Seed } from "./Buttons";
+import { DeliverooMark } from "./DeliverooMark";
 import s from "./SiteFooter.module.css";
 
 /** The site footer ("Footer J" on the design canvas): plum, with the wordmark and
@@ -35,7 +36,7 @@ export function SiteFooter() {
             <a href={SITE.instagram.url}>{SITE.instagram.handle}</a>
             <br />
             <a className={s.order} href={DELIVEROO.url}>
-              <img src={DELIVEROO.icon} alt="" aria-hidden="true" width={20} height={20} />
+              <DeliverooMark />
               Order on {DELIVEROO.name}
             </a>
           </p>

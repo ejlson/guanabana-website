@@ -153,17 +153,16 @@
 }
 
 /* A value led by an icon (Delivery): the text sets the baseline so the label lines up
-   with it, and the hover underline starts after the icon (24px + 10px margin). */
+   with it, and the hover underline starts after the icon (22px + 10px margin). */
 .rowValueIcon {
   align-items: baseline;
-  background-position: 34px calc(50% + 0.75em);
+  background-position: 32px calc(50% + 0.75em);
 }
 
 .rowIcon {
   flex: none;
   align-self: center;
   margin-right: 10px;
-  border-radius: 6px;
 }
 
 .rowValue:hover {

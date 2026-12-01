@@ -329,9 +329,8 @@
   gap: 6px;
 }
 
-.tileIconValue img {
+.tileIconValue svg {
   flex: none;
-  border-radius: 4px;
 }
 
 .link:focus-visible,

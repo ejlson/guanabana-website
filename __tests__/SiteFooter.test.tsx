@@ -97,8 +97,8 @@ describe("SiteFooter", () => {
       expect(img).toHaveAttribute("src", FOOTER_PLANTS[i].src);
       expect(img).toHaveAttribute("decoding", "async");
     });
-    // every plant image in the footer is inside the band (the others are the wordmark and the Deliveroo icon)
-    expect(footer.querySelectorAll("img")).toHaveLength(FOOTER_PLANTS.length + 2);
+    // every plant image in the footer is inside the band (the other is the wordmark)
+    expect(footer.querySelectorAll("img")).toHaveLength(FOOTER_PLANTS.length + 1);
   });
 
   it("stands each plant on the band's foot, placed from FOOTER_PLANTS", () => {
@@ -119,7 +119,7 @@ describe("SiteFooter", () => {
     render(<SiteFooter />);
     const link = screen.getByRole("link", { name: /order on deliveroo/i });
     expect(link).toHaveAttribute("href", DELIVEROO.url);
-    expect(link.querySelector("img")).toHaveAttribute("src", DELIVEROO.icon);
+    expect(link.querySelector('[data-testid="deliveroo-mark"] path')).toHaveAttribute("fill", "currentColor");
   });
 });
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { btn, Roll } from "@/components/Buttons";
+import { DeliverooMark } from "@/components/DeliverooMark";
 import { MenuTabs } from "@/components/MenuTabs";
 import s from "@/components/MenuPage.module.css";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -186,7 +187,7 @@ export default function MenuPage() {
               </span>
               <p className={s.key}>All meat halal · V vegetarian · VE vegan · Prices in pounds</p>
               <a className={s.order} href={DELIVEROO.url}>
-                <img src={DELIVEROO.icon} alt="" aria-hidden="true" width={22} height={22} />
+                <DeliverooMark size={20} />
                 Order for delivery on {DELIVEROO.name}
               </a>
             </div>

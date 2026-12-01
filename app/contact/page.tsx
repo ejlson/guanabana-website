@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { btn, Roll, Seed } from "@/components/Buttons";
 import s from "@/components/ContactPage.module.css";
+import { DeliverooMark } from "@/components/DeliverooMark";
 import { OpenToday } from "@/components/OpenToday";
 import { PartyForm } from "@/components/PartyForm";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -81,7 +82,7 @@ const WAYS = [
     label: "Delivery",
     href: DELIVEROO.url,
     value: `Order on ${DELIVEROO.name}`,
-    icon: DELIVEROO.icon,
+    icon: true,
     note: "The full menu, delivered across north London.",
   },
 ];
@@ -161,7 +162,7 @@ export default function ContactPage() {
                   <h3 className={s.rowLabel}>{w.label}</h3>
                   <div>
                     <a className={"icon" in w ? `${s.rowValue} ${s.rowValueIcon}` : s.rowValue} href={w.href}>
-                      {"icon" in w && <img className={s.rowIcon} src={w.icon} alt="" aria-hidden="true" width={24} height={24} />}
+                      {"icon" in w && <DeliverooMark size={22} className={s.rowIcon} />}
                       {w.value}
                     </a>
                     <p className={s.rowNote}>{w.note}</p>
