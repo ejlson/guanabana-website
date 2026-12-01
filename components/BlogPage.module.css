@@ -832,6 +832,22 @@
   }
 }
 
+/* The phone dock (MobileDock) carries Book a table wherever this bar would show, so the
+   bar stands down, with its spacer and scroll padding. */
+@media (max-width: 1060px) {
+  .bookBar {
+    display: none;
+  }
+
+  .page:has(> .bookBar)::after {
+    content: none;
+  }
+
+  :global(html):has(.bookBar) {
+    scroll-padding-bottom: 0;
+  }
+}
+
 /* Small phones: the button alone, so the bar fits at 320px. */
 @media (max-width: 360px) {
   .bookBar {

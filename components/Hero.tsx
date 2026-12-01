@@ -2,6 +2,7 @@ import { HERO_PLANTS } from "@/lib/heroPlants";
 import { NAV_LEFT, NAV_RIGHT, SITE } from "@/lib/site";
 import { AutoHideHeader } from "./AutoHideHeader";
 import { btn, Roll, Seed } from "./Buttons";
+import { MobileDock } from "./MobileDock";
 import { Plant } from "./Plant";
 import s from "./Hero.module.css";
 
@@ -52,6 +53,8 @@ export function Hero() {
           </ul>
         </nav>
       </AutoHideHeader>
+      {/* Phone navigation; beside the header because the header slides with a transform. */}
+      <MobileDock current="/" />
 
       <div className={s.hero}>
         <main id="main" className={s.layers}>

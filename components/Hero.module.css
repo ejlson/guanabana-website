@@ -236,7 +236,7 @@
   outline-offset: 4px;
 }
 
-/* Narrow screens: wordmark on top, links in one centred row beneath it. */
+/* Narrow screens: the wordmark alone, centred. */
 @media (max-width: 1060px) {
   .nav {
     grid-template-columns: 1fr;
@@ -252,23 +252,9 @@
     margin-bottom: 6px;
   }
 
+  /* The links move to the dock at the bottom of the screen (MobileDock). */
   .navList {
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .navListEnd {
-    justify-content: center;
-  }
-
-  /* The booking button lives in the hero copy on small screens. */
-  .navListEnd li:last-child {
     display: none;
-  }
-
-  .navLink {
-    min-height: 34px;
   }
 }
 
@@ -277,16 +263,6 @@
   .copy {
     bottom: auto;
     top: max(calc(142px + env(safe-area-inset-top, 0px)), calc(100% - var(--stage-w) * 0.2222 - 330px));
-  }
-}
-
-@media (max-width: 480px) {
-  .nav {
-    font-size: 14px;
-  }
-
-  .navList {
-    gap: 14px;
   }
 }
 

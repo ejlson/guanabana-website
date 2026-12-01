@@ -147,7 +147,6 @@ export default function ContactPage() {
                     <Roll>OpenTable</Roll>
                     <Seed />
                   </a>
-                  <p className={s.rowNote}>See what&rsquo;s free tonight and book in a minute.</p>
                 </div>
               </li>
               {WAYS.map((w) => (

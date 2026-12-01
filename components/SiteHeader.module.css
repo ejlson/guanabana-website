@@ -129,53 +129,23 @@
   outline-offset: 4px;
 }
 
-/* Narrow screens: wordmark on top, links in one centred row beneath it;
-   the booking button moves into the page. */
+/* Narrow screens: the wordmark alone, centred. The links and booking button move to
+   the dock at the bottom of the screen (MobileDock). */
 @media (max-width: 1060px) {
   .nav {
     grid-template-columns: 1fr;
     justify-items: center;
     gap: 0;
     min-height: 0;
-    padding-top: 18px;
-    font-size: 15px;
-  }
-
-  .brand {
-    order: -1;
-    margin-bottom: 6px;
+    padding-top: 16px;
   }
 
   .list {
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .listEnd {
-    justify-content: center;
-  }
-
-  .book {
     display: none;
   }
 
   :global(html):has(.header):not(:has(.header:focus-within)) {
-    scroll-padding-top: 140px;
-  }
-
-  .link {
-    min-height: 34px;
-  }
-}
-
-@media (max-width: 480px) {
-  .nav {
-    font-size: 14px;
-  }
-
-  .list {
-    gap: 14px;
+    scroll-padding-top: 96px;
   }
 }
 

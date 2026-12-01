@@ -10,7 +10,8 @@
 .mini {
   position: fixed;
   right: 32px;
-  bottom: 32px;
+  /* Sits above the phone dock where there is one (--dock-space, globals.css). */
+  bottom: calc(32px + var(--dock-space, 0px));
   z-index: 40;
   display: flex;
   flex-direction: column;
@@ -535,7 +536,7 @@
 @media (width < 860px) {
   .mini {
     right: 16px;
-    bottom: 20px;
+    bottom: calc(20px + var(--dock-space, 0px));
     width: 88px;
     height: 128px;
     border-radius: 44px 44px 4px 4px;
