@@ -1,15 +1,8 @@
-import { act, fireEvent, render } from "@testing-library/react";
+import { fireEvent } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IntroLoader } from "@/components/IntroLoader";
-import { IntroLoaderController } from "@/components/IntroLoaderController";
-import {
-  INTRO_FAILSAFE_MS,
-  INTRO_KEY,
-  INTRO_MAX_MS,
-  INTRO_MIN_MS,
-  INTRO_OUT_MS,
-} from "@/components/introLoaderData";
+import { INTRO_KEY, INTRO_MAX_MS, INTRO_MIN_MS, INTRO_OUT_MS } from "@/components/introLoaderData";
 import { PT_KEY } from "@/components/pageTransitionData";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
@@ -27,29 +20,38 @@ const matchMediaSpy = vi.fn((query: string) => ({
 /** Time since the navigation started, as performance.now() reports it. */
 let now = 0;
 
-/** document.readyState, which jsdom reports as "complete" by the time tests run. */
-let readyState: DocumentReadyState = "complete";
+/** document.readyState: the inline script runs while the page is still parsing. */
+let readyState: DocumentReadyState = "loading";
+
+/** Every listener the script adds to window, so each test can take them off again. */
+let added: [string, EventListenerOrEventListenerObject][] = [];
 
 beforeEach(() => {
   reduceMotion = false;
   now = 0;
-  readyState = "complete";
+  readyState = "loading";
+  added = [];
   sessionStorage.clear();
   html.removeAttribute("data-intro");
   vi.stubGlobal("matchMedia", matchMediaSpy);
   vi.spyOn(performance, "now").mockImplementation(() => now);
   Object.defineProperty(document, "readyState", { configurable: true, get: () => readyState });
+  const realAdd = window.addEventListener.bind(window);
+  vi.spyOn(window, "addEventListener").mockImplementation((type, fn, opts) => {
+    added.push([type, fn]);
+    realAdd(type, fn, opts);
+  });
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
 });
 
 afterEach(() => {
+  added.forEach(([type, fn]) => window.removeEventListener(type, fn));
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   delete (document as { readyState?: unknown }).readyState;
   sessionStorage.clear();
   html.removeAttribute("data-intro");
-  document.body.innerHTML = "";
 });
 
 /** The loader's server markup, parsed. */
@@ -58,11 +60,24 @@ function markup() {
 }
 
 /** Run the inline script exactly as the browser would, before first paint. */
-function runPlayScript() {
+function runScript() {
   const scripts = markup().querySelectorAll("script");
   expect(scripts).toHaveLength(1);
   new Function(scripts[0].textContent ?? "")();
 }
+
+/** Let time pass, both on the clock the script reads and on its timers. */
+function advance(ms: number) {
+  now += ms;
+  vi.advanceTimersByTime(ms);
+}
+
+function load() {
+  readyState = "complete";
+  window.dispatchEvent(new Event("load"));
+}
+
+const state = () => html.getAttribute("data-intro");
 
 describe("IntroLoader markup", () => {
   it("renders one hidden-from-assistive-tech overlay with the G and its fill clip", () => {
@@ -84,39 +99,32 @@ describe("IntroLoader markup", () => {
   });
 });
 
-describe("IntroLoader inline script", () => {
+describe("IntroLoader: whether it plays", () => {
   it("plays on the session's first page: sets data-intro and remembers it", () => {
-    runPlayScript();
-    expect(html.getAttribute("data-intro")).toBe("play");
+    runScript();
+    expect(state()).toBe("play");
     expect(sessionStorage.getItem(INTRO_KEY)).toBe("1");
     expect(matchMediaSpy).toHaveBeenCalledWith(REDUCE);
   });
 
-  it("takes the loader down after the failsafe if nothing else does", () => {
-    runPlayScript();
-    vi.advanceTimersByTime(INTRO_FAILSAFE_MS - 1);
-    expect(html.getAttribute("data-intro")).toBe("play");
-    vi.advanceTimersByTime(1);
-    expect(html.hasAttribute("data-intro")).toBe(false);
-  });
-
   it("does nothing when the intro has already played this session", () => {
     sessionStorage.setItem(INTRO_KEY, "1");
-    runPlayScript();
+    runScript();
     expect(html.hasAttribute("data-intro")).toBe(false);
     expect(vi.getTimerCount()).toBe(0);
+    expect(added).toHaveLength(0);
   });
 
   it("does nothing when the visitor arrived through the page curtain", () => {
     sessionStorage.setItem(PT_KEY, "1");
-    runPlayScript();
+    runScript();
     expect(html.hasAttribute("data-intro")).toBe(false);
     expect(sessionStorage.getItem(INTRO_KEY)).toBeNull();
   });
 
   it("does nothing when less motion is asked for, and does not use up the session's intro", () => {
     reduceMotion = true;
-    runPlayScript();
+    runScript();
     expect(html.hasAttribute("data-intro")).toBe(false);
     expect(sessionStorage.getItem(INTRO_KEY)).toBeNull();
   });
@@ -125,125 +133,71 @@ describe("IntroLoader inline script", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("blocked");
     });
-    expect(() => runPlayScript()).not.toThrow();
+    expect(() => runScript()).not.toThrow();
     expect(html.hasAttribute("data-intro")).toBe(false);
   });
 
   it("plays only once across two page loads in the same session", () => {
-    runPlayScript();
+    runScript();
     html.removeAttribute("data-intro");
-    runPlayScript();
+    runScript();
     expect(html.hasAttribute("data-intro")).toBe(false);
   });
 });
 
-describe("IntroLoaderController", () => {
-  const play = () => html.setAttribute("data-intro", "play");
-  const advance = (ms: number) => {
-    act(() => {
-      now += ms;
-      vi.advanceTimersByTime(ms);
-    });
-  };
-
-  it("renders nothing", () => {
-    const { container } = render(<IntroLoaderController />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it("does nothing when the intro is not playing", () => {
-    const add = vi.spyOn(window, "addEventListener");
-    render(<IntroLoaderController />);
-    expect(vi.getTimerCount()).toBe(0);
-    expect(add).not.toHaveBeenCalled();
-    advance(INTRO_MAX_MS + INTRO_OUT_MS);
-    expect(html.hasAttribute("data-intro")).toBe(false);
-  });
-
-  it("leaves an \"out\" attribute alone (only \"play\" starts it)", () => {
-    html.setAttribute("data-intro", "out");
-    render(<IntroLoaderController />);
-    advance(INTRO_MAX_MS + INTRO_OUT_MS);
-    expect(html.getAttribute("data-intro")).toBe("out");
-  });
-
+describe("IntroLoader: taking it down", () => {
   it("closes at the maximum time even if the page has not loaded", () => {
-    readyState = "loading";
-    play();
-    render(<IntroLoaderController />);
+    runScript();
     advance(INTRO_MAX_MS - 1);
-    expect(html.getAttribute("data-intro")).toBe("play");
+    expect(state()).toBe("play");
     advance(1);
-    expect(html.getAttribute("data-intro")).toBe("out");
+    expect(state()).toBe("out");
   });
 
-  it("counts the maximum from the start of the navigation, not from mount", () => {
-    readyState = "loading";
+  it("counts the maximum from the start of the navigation", () => {
     now = 1500;
-    play();
-    render(<IntroLoaderController />);
+    runScript();
     advance(INTRO_MAX_MS - 1500 - 1);
-    expect(html.getAttribute("data-intro")).toBe("play");
+    expect(state()).toBe("play");
     advance(1);
-    expect(html.getAttribute("data-intro")).toBe("out");
-  });
-
-  it("closes at once if mounted after the maximum has already passed", () => {
-    readyState = "loading";
-    now = INTRO_MAX_MS + 500;
-    play();
-    render(<IntroLoaderController />);
-    advance(0);
-    expect(html.getAttribute("data-intro")).toBe("out");
-  });
-
-  it("waits for the minimum when the page is already loaded", () => {
-    play();
-    now = 300;
-    render(<IntroLoaderController />);
-    advance(INTRO_MIN_MS - 300 - 1);
-    expect(html.getAttribute("data-intro")).toBe("play");
-    advance(1);
-    expect(html.getAttribute("data-intro")).toBe("out");
+    expect(state()).toBe("out");
   });
 
   it("closes as soon as the page loads once the minimum has passed", () => {
-    readyState = "loading";
-    play();
-    render(<IntroLoaderController />);
+    runScript();
     advance(INTRO_MIN_MS + 100);
-    expect(html.getAttribute("data-intro")).toBe("play");
-    act(() => {
-      readyState = "complete";
-      window.dispatchEvent(new Event("load"));
-    });
-    expect(html.getAttribute("data-intro")).toBe("out");
+    expect(state()).toBe("play");
+    load();
+    advance(0);
+    expect(state()).toBe("out");
   });
 
   it("on an early load, still waits out the minimum", () => {
-    readyState = "loading";
-    play();
-    render(<IntroLoaderController />);
+    runScript();
     advance(200);
-    act(() => {
-      readyState = "complete";
-      window.dispatchEvent(new Event("load"));
-    });
-    expect(html.getAttribute("data-intro")).toBe("play");
+    load();
     advance(INTRO_MIN_MS - 200 - 1);
-    expect(html.getAttribute("data-intro")).toBe("play");
+    expect(state()).toBe("play");
     advance(1);
-    expect(html.getAttribute("data-intro")).toBe("out");
+    expect(state()).toBe("out");
+  });
+
+  it("waits for the minimum when the page is already loaded as it runs", () => {
+    readyState = "complete";
+    now = 300;
+    runScript();
+    advance(INTRO_MIN_MS - 300 - 1);
+    expect(state()).toBe("play");
+    advance(1);
+    expect(state()).toBe("out");
   });
 
   it("removes the attribute INTRO_OUT_MS after it starts fading", () => {
-    readyState = "loading";
-    play();
-    render(<IntroLoaderController />);
+    runScript();
     advance(INTRO_MAX_MS);
-    expect(html.getAttribute("data-intro")).toBe("out");
+    expect(state()).toBe("out");
     advance(INTRO_OUT_MS - 1);
-    expect(html.getAttribute("data-intro")).toBe("out");
+    expect(state()).toBe("out");
     advance(1);
     expect(html.hasAttribute("data-intro")).toBe(false);
   });
@@ -253,47 +207,47 @@ describe("IntroLoaderController", () => {
     ["pointerdown", () => fireEvent.pointerDown(window)],
     ["wheel", () => fireEvent.wheel(window)],
     ["touchstart", () => fireEvent.touchStart(window)],
-  ])("a %s takes it down at once", (_name, fire) => {
-    readyState = "loading";
-    play();
-    render(<IntroLoaderController />);
+  ])("a %s takes it down at once, before any app code has loaded", (_name, fire) => {
+    runScript();
     advance(100);
-    act(() => {
-      fire();
-    });
-    expect(html.getAttribute("data-intro")).toBe("out");
+    fire();
+    expect(state()).toBe("out");
     advance(INTRO_OUT_MS);
     expect(html.hasAttribute("data-intro")).toBe(false);
   });
 
-  it("closes only once: later inputs and the max timer do not restart the fade", () => {
-    readyState = "loading";
-    play();
-    render(<IntroLoaderController />);
-    act(() => {
-      fireEvent.keyDown(window, { key: "a" });
-    });
+  it("closes only once: later inputs, the load and the max timer do not restart the fade", () => {
+    runScript();
+    fireEvent.keyDown(window, { key: "a" });
     advance(INTRO_OUT_MS);
     expect(html.hasAttribute("data-intro")).toBe(false);
-    act(() => {
-      fireEvent.pointerDown(window);
-    });
+    fireEvent.pointerDown(window);
+    load();
     advance(INTRO_MAX_MS);
     expect(html.hasAttribute("data-intro")).toBe(false);
   });
 
-  it("stops listening and clears its timers on unmount", () => {
-    readyState = "loading";
-    play();
-    const remove = vi.spyOn(window, "removeEventListener");
-    const { unmount } = render(<IntroLoaderController />);
-    unmount();
-    expect(vi.getTimerCount()).toBe(0);
-    const removed = remove.mock.calls.map((c) => c[0]);
-    expect(removed).toEqual(expect.arrayContaining(["pointerdown", "keydown", "wheel", "touchstart", "load"]));
-    act(() => {
-      fireEvent.keyDown(window, { key: "a" });
-    });
-    expect(html.getAttribute("data-intro")).toBe("play");
+  it("never brings the overlay back once something else has removed it", () => {
+    runScript();
+    html.removeAttribute("data-intro");
+    advance(INTRO_MAX_MS);
+    expect(html.hasAttribute("data-intro")).toBe(false);
+  });
+
+  it("shows the page, not a frozen loader, when restored from the back/forward cache", () => {
+    runScript();
+    advance(300);
+    const restore = new Event("pageshow") as PageTransitionEvent;
+    Object.defineProperty(restore, "persisted", { value: true });
+    window.dispatchEvent(restore);
+    expect(html.hasAttribute("data-intro")).toBe(false);
+    advance(INTRO_MAX_MS + INTRO_OUT_MS);
+    expect(html.hasAttribute("data-intro")).toBe(false);
+  });
+
+  it("ignores an ordinary (not restored) pageshow", () => {
+    runScript();
+    window.dispatchEvent(new Event("pageshow"));
+    expect(state()).toBe("play");
   });
 });
