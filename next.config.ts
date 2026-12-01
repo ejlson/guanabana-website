@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   output: "export",
   images: { unoptimized: true },
   devIndicators: false,
+  // Lets a phone on the same Wi-Fi load dev assets and HMR (dev only).
+  allowedDevOrigins: ["192.168.1.149", "*.local"],
 };
 
 export default nextConfig;

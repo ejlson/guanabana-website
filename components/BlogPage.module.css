@@ -91,10 +91,24 @@
 /* The header hides its booking button below 1061px; this one stands in for it. */
 .page .book {
   display: none;
-  margin-top: 22px;
+  flex: none;
 }
 
+/* Below desktop the booking button shows, sitting on the same line as the lede. */
 @media (max-width: 1060px) {
+  .ledeRow {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 14px;
+  }
+
+  .ledeRow .lede {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
   .page .book {
     display: inline-flex;
   }
@@ -650,6 +664,10 @@
   .lede {
     max-width: 32ch;
     font-size: 17px;
+  }
+
+  .ledeRow .lede {
+    font-size: 14px;
   }
 
   .leadFrame {

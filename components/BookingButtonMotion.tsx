@@ -3,6 +3,10 @@
 import { useEffect } from "react";
 import b from "./Buttons.module.css";
 
+/** Buttons whose fill pours from where the pointer crosses: the booking button, the flesh
+    button, and any one-off look-alike marked data-ink-pour. The magnet stays booking-only. */
+export const POUR = `.${b.seedBtn}, .${b.fleshBtn}, [data-ink-pour]`;
+
 /** How far around a booking button the magnet reaches, in px. */
 export const FIELD = 24;
 /** Share of the pointer's offset the button follows, and the most it moves (px). */
@@ -30,7 +34,7 @@ export function currentLean(el: HTMLElement) {
 }
 
 /** Motion for every "Book a table" button, mounted once in the root layout.
-    - Ink pour: on the way in and out it records where the pointer crossed the edge
+    - Ink pour (every POUR button): on the way in and out it records where the pointer crossed the edge
       (--fx / --fy), so the CSS ink spreads from, and drains back to, that side.
     - Magnetic pull: within FIELD px the button leans toward the pointer and the label
       leans a little more; leaving the field (or scrolling) springs them home. Only for
@@ -91,7 +95,7 @@ export function BookingButtonMotion() {
 
     // Ink pour: note the crossing point when the pointer enters or leaves a button.
     const onCross = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.<HTMLElement>(`.${b.seedBtn}`);
+      const el = (e.target as Element | null)?.closest?.<HTMLElement>(POUR);
       if (!el || el.contains(e.relatedTarget as Node | null)) return;
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;

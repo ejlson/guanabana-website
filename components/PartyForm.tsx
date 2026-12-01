@@ -60,7 +60,7 @@ export function PartyForm() {
         <textarea id="pf-notes" name="notes" rows={3} placeholder="The occasion, dietary needs, set menu or à la carte" />
       </div>
       <div className={s.formFoot}>
-        <button type="submit" className={s.send}>
+        <button type="submit" className={s.send} data-ink-pour>
           <span>Send enquiry</span>
         </button>
         <p className={s.orCall}>

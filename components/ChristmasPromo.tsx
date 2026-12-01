@@ -52,6 +52,68 @@ const BULBS: [number, number, string][] = [
   [44, 38, "var(--brand-orange)"],
 ];
 
+/** Where the fronds fan out from, at the top of the trunk. */
+const CROWN: [number, number] = [45, 31];
+
+/**
+ * A chunky sticker-style palm frond along a quadratic curve from the crown, through `ctrl`,
+ * to `tip`: a broad leaf, widest about 40% out, with three V notches cut into the edge that
+ * hangs lower. Returns the outline and the midrib, rounded to keep the markup small.
+ */
+function frond(ctrl: [number, number], tip: [number, number], width: number) {
+  const [x0, y0] = CROWN;
+  const at = (t: number) => {
+    const u = 1 - t;
+    return [
+      u * u * x0 + 2 * u * t * ctrl[0] + t * t * tip[0],
+      u * u * y0 + 2 * u * t * ctrl[1] + t * t * tip[1],
+    ];
+  };
+  const tangent = (t: number) => {
+    const dx = 2 * (1 - t) * (ctrl[0] - x0) + 2 * t * (tip[0] - ctrl[0]);
+    const dy = 2 * (1 - t) * (ctrl[1] - y0) + 2 * t * (tip[1] - ctrl[1]);
+    const len = Math.hypot(dx, dy) || 1;
+    return [dx / len, dy / len];
+  };
+  const r = (n: number) => Math.round(n * 10) / 10;
+  const STEPS = 24;
+  const left: [number, number][] = [];
+  const right: [number, number][] = [];
+  for (let i = 0; i <= STEPS; i++) {
+    const t = i / STEPS;
+    const [x, y] = at(t);
+    const [tx, ty] = tangent(t);
+    const w = width * Math.sin(Math.PI * t ** 0.75) * (1 - 0.2 * t);
+    left.push([x - ty * w, y + tx * w]);
+    right.push([x + ty * w, y - tx * w]);
+  }
+  // Notch whichever edge hangs lower: a V back towards the midrib at three points.
+  const sumY = (pts: [number, number][]) => pts.reduce((a, p) => a + p[1], 0);
+  const notch = (pts: [number, number][]) =>
+    pts.flatMap((p, i): [number, number][] => {
+      if (![8, 13, 18].includes(i)) return [p];
+      const [x, y] = at(i / STEPS + 0.01);
+      return [p, [p[0] * 0.25 + x * 0.75, p[1] * 0.25 + y * 0.75]];
+    });
+  const leftLower = sumY(left) > sumY(right);
+  const edgeA = leftLower ? notch(left) : left;
+  const edgeB = leftLower ? right : notch(right);
+  const outline =
+    "M" + [...edgeA, ...edgeB.reverse()].map(([x, y]) => `${r(x)} ${r(y)}`).join(" L") + "Z";
+  const rib = `M${x0} ${y0} Q ${ctrl[0]} ${ctrl[1]} ${tip[0]} ${tip[1]}`;
+  return { outline, rib };
+}
+
+/** Back fronds (sage) first, then the front ones (leaf green) that droop over them. */
+const FRONDS = [
+  { ...frond([36, 10], [18, 14], 7.5), fill: "var(--brand-sage)" },
+  { ...frond([55, 9], [72, 14], 7.5), fill: "var(--brand-sage)" },
+  { ...frond([24, 16], [5, 42], 7.5), fill: "var(--brand-leaf)" },
+  { ...frond([66, 16], [86, 43], 7.5), fill: "var(--brand-leaf)" },
+  { ...frond([36, 26], [27, 54], 5.5), fill: "var(--brand-leaf)" },
+  { ...frond([56, 25], [64, 54], 5.5), fill: "var(--brand-leaf)" },
+];
+
 /** The sticker's picture: a palm in fairy lights with a star on top, on a snow-capped sand mound. */
 function IslandTree() {
   const ink = "var(--ink-deep)";
@@ -86,31 +148,24 @@ function IslandTree() {
           strokeDasharray="1 5"
           opacity="0.35"
         />
-        <g stroke={ink} strokeWidth="1">
-          <path
-            d="M45 31 Q 26 18 8 34 Q 27 28 45 31 Z"
-            fill="var(--brand-leaf)"
-          />
-          <path
-            d="M45 31 Q 64 18 82 34 Q 63 28 45 31 Z"
-            fill="var(--brand-leaf)"
-          />
-          <path
-            d="M45 31 Q 34 16 20 18 Q 34 24 45 31 Z"
-            fill="var(--brand-sage)"
-          />
-          <path
-            d="M45 31 Q 56 16 70 18 Q 56 24 45 31 Z"
-            fill="var(--brand-sage)"
-          />
-          <path
-            d="M45 31 Q 30 30 22 46 Q 34 34 45 31 Z"
-            fill="var(--brand-leaf)"
-          />
-          <path
-            d="M45 31 Q 60 30 68 46 Q 56 34 45 31 Z"
-            fill="var(--brand-leaf)"
-          />
+        <g stroke={ink} strokeLinejoin="round" strokeLinecap="round">
+          {FRONDS.map(({ outline, rib, fill }) => (
+            <g key={outline}>
+              <path d={outline} fill={fill} strokeWidth="1.2" />
+              <path
+                d={rib}
+                fill="none"
+                stroke="var(--brand-cream)"
+                strokeWidth="0.7"
+                opacity="0.55"
+              />
+            </g>
+          ))}
+        </g>
+        <g fill="#7a4a32" stroke={ink} strokeWidth="0.7">
+          <circle cx="42.6" cy="33.4" r="2.1" />
+          <circle cx="47.6" cy="33.2" r="2.1" />
+          <circle cx="45.2" cy="35.6" r="2.1" />
         </g>
         <path
           d="M44 38 Q 52 44 47 50 Q 54 58 49 66 Q 55 72 50 80"

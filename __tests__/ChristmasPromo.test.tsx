@@ -106,6 +106,59 @@ describe("ChristmasPromo: corner sticker", () => {
   });
 });
 
+describe("ChristmasPromo: the sticker's palm", () => {
+  const palm = () => mini().querySelector(`.${s.palm}`) as SVGGElement;
+  const frondOutlines = () =>
+    Array.from(palm().querySelectorAll<SVGPathElement>('path[fill^="var(--brand-"]'));
+  const midribs = () =>
+    Array.from(palm().querySelectorAll<SVGPathElement>('path[stroke="var(--brand-cream)"]'));
+
+  it("draws 6 fronds (2 sage behind, 4 leaf in front), each with a midrib, inside the swaying group", async () => {
+    await renderLive();
+    expect(palm()).not.toBeNull();
+    expect(frondOutlines().map((p) => p.getAttribute("fill"))).toEqual([
+      "var(--brand-sage)",
+      "var(--brand-sage)",
+      "var(--brand-leaf)",
+      "var(--brand-leaf)",
+      "var(--brand-leaf)",
+      "var(--brand-leaf)",
+    ]);
+    expect(midribs()).toHaveLength(6);
+    for (const rib of midribs()) {
+      expect(rib).toHaveAttribute("fill", "none");
+      expect(rib.getAttribute("d")).toMatch(/^M45 31 Q -?[\d.]+ -?[\d.]+ -?[\d.]+ -?[\d.]+$/);
+    }
+  });
+
+  it("gives every frond a well-formed closed outline: 25 + 25 edge points plus 3 notches", async () => {
+    await renderLive();
+    const ds = frondOutlines().map((p) => p.getAttribute("d") ?? "");
+    expect(new Set(ds).size).toBe(6);
+    for (const d of ds) {
+      expect(d).toMatch(/^M/);
+      expect(d).toMatch(/Z$/);
+      expect(d).not.toMatch(/NaN|undefined|Infinity/);
+      const points = d.slice(1, -1).split(" L");
+      expect(points).toHaveLength(53);
+      for (const pt of points) expect(pt).toMatch(/^-?\d+(\.\d)? -?\d+(\.\d)?$/);
+      // Both edges start and end on the midrib, so the outline starts at the crown.
+      expect(points[0]).toBe("45 31");
+    }
+  });
+
+  it("hangs three coconuts and keeps the 7 fairy-light bulbs", async () => {
+    await renderLive();
+    const bulbs = palm().querySelectorAll(`.${s.lights} circle.${s.bulb}`);
+    expect(bulbs).toHaveLength(7);
+    const coconuts = Array.from(palm().querySelectorAll("circle")).filter(
+      (c) => !c.classList.contains(s.bulb),
+    );
+    expect(coconuts).toHaveLength(3);
+    for (const c of coconuts) expect(c.parentElement).toHaveAttribute("fill", "#7a4a32");
+  });
+});
+
 describe("ChristmasPromo: opening by itself", () => {
   it("opens PROMO_DELAY_MS after load, portalled to <body>, and records the visit", async () => {
     await renderLive();
