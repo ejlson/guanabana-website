@@ -6,7 +6,7 @@ import { OpenToday } from "@/components/OpenToday";
 import { PartyForm } from "@/components/PartyForm";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SITE } from "@/lib/site";
+import { DELIVEROO, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -76,6 +76,13 @@ const WAYS = [
     href: SITE.instagram.url,
     value: SITE.instagram.handle,
     note: "Specials and news, usually here first.",
+  },
+  {
+    label: "Delivery",
+    href: DELIVEROO.url,
+    value: `Order on ${DELIVEROO.name}`,
+    icon: DELIVEROO.icon,
+    note: "The full menu, delivered across north London.",
   },
 ];
 
@@ -153,7 +160,8 @@ export default function ContactPage() {
                 <li key={w.label} className={s.row}>
                   <h3 className={s.rowLabel}>{w.label}</h3>
                   <div>
-                    <a className={s.rowValue} href={w.href}>
+                    <a className={"icon" in w ? `${s.rowValue} ${s.rowValueIcon}` : s.rowValue} href={w.href}>
+                      {"icon" in w && <img className={s.rowIcon} src={w.icon} alt="" aria-hidden="true" width={24} height={24} />}
                       {w.value}
                     </a>
                     <p className={s.rowNote}>{w.note}</p>

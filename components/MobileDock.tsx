@@ -2,7 +2,7 @@
 
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { openState, type OpenState } from "@/lib/hours";
-import { NAV, SITE } from "@/lib/site";
+import { DELIVEROO, NAV, SITE } from "@/lib/site";
 import {
   project,
   releaseVelocity,
@@ -277,6 +277,13 @@ export function MobileDock({ current }: { current?: string }) {
               <a className={s.tile} href={SITE.mapsUrl}>
                 <span className={s.tileLabel}>Find us</span>
                 <span className={s.tileValue}>Directions</span>
+              </a>
+              <a className={s.tile} href={DELIVEROO.url}>
+                <span className={s.tileLabel}>Delivery</span>
+                <span className={`${s.tileValue} ${s.tileIconValue}`}>
+                  <img src={DELIVEROO.icon} alt="" aria-hidden="true" width={18} height={18} />
+                  {DELIVEROO.name}
+                </span>
               </a>
             </div>
           </div>

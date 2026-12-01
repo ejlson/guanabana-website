@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { FOOTER_PLANTS } from "@/lib/footerPlants";
 import { HERO_PLANTS } from "@/lib/heroPlants";
 import { hoursRows } from "@/lib/hours";
-import { NAV_LEFT, NAV_RIGHT, SITE } from "@/lib/site";
+import { DELIVEROO, NAV_LEFT, NAV_RIGHT, SITE } from "@/lib/site";
 
 describe("SiteFooter", () => {
   it("links the phone number, shows the address and links the group", () => {
@@ -97,8 +97,8 @@ describe("SiteFooter", () => {
       expect(img).toHaveAttribute("src", FOOTER_PLANTS[i].src);
       expect(img).toHaveAttribute("decoding", "async");
     });
-    // every plant image in the footer is inside the band
-    expect(footer.querySelectorAll("img")).toHaveLength(FOOTER_PLANTS.length + 1);
+    // every plant image in the footer is inside the band (the others are the wordmark and the Deliveroo icon)
+    expect(footer.querySelectorAll("img")).toHaveLength(FOOTER_PLANTS.length + 2);
   });
 
   it("stands each plant on the band's foot, placed from FOOTER_PLANTS", () => {
@@ -113,6 +113,13 @@ describe("SiteFooter", () => {
       expect(img.style.transform, p.src).toContain(`translateY(${p.sink}%)`);
       expect(img.style.transform.includes("scaleX(-1)"), p.src).toBe(Boolean(p.flip));
     });
+  });
+
+  it("links to Guanabana on Deliveroo under Instagram, with its icon", () => {
+    render(<SiteFooter />);
+    const link = screen.getByRole("link", { name: /order on deliveroo/i });
+    expect(link).toHaveAttribute("href", DELIVEROO.url);
+    expect(link.querySelector("img")).toHaveAttribute("src", DELIVEROO.icon);
   });
 });
 

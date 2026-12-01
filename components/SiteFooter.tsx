@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { FOOTER_PLANTS } from "@/lib/footerPlants";
 import { hoursRows } from "@/lib/hours";
-import { NAV_LEFT, NAV_RIGHT, SITE } from "@/lib/site";
+import { DELIVEROO, NAV_LEFT, NAV_RIGHT, SITE } from "@/lib/site";
 import { btn, Roll, Seed } from "./Buttons";
 import s from "./SiteFooter.module.css";
 
@@ -33,6 +33,11 @@ export function SiteFooter() {
             <a href={`mailto:${SITE.email.info}`}>{SITE.email.info}</a>
             <br />
             <a href={SITE.instagram.url}>{SITE.instagram.handle}</a>
+            <br />
+            <a className={s.order} href={DELIVEROO.url}>
+              <img src={DELIVEROO.icon} alt="" aria-hidden="true" width={20} height={20} />
+              Order on {DELIVEROO.name}
+            </a>
           </p>
         </div>
 

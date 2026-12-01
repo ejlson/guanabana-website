@@ -26,7 +26,7 @@ export const SITE = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Guanabana+85+Kentish+Town+Rd+London+NW1+8NY",
   instagram: { handle: "@guanabana_restaurant", url: "https://www.instagram.com/guanabana_restaurant/" },
   delivery: [
-    { name: "Deliveroo", url: "https://deliveroo.co.uk/menu/London/camden-road/guanabana-restaurant/" },
+    { name: "Deliveroo", url: "https://deliveroo.co.uk/menu/London/camden-road/guanabana-restaurant/", icon: "/brand/deliveroo.svg" },
     { name: "Uber Eats", url: "https://www.ubereats.com/gb/store/guanabana/lm9KM2A3W4GbrS5P9baV2w" },
   ],
   group: { name: "The Maginhawa Group", url: "https://www.maginhawagroup.co.uk" },
@@ -36,6 +36,9 @@ export const SITE = {
     "Camden Road (Overground)",
   ],
 } as const;
+
+/** Guanabana on Deliveroo: linked, with its icon, from the footer, menu page, contact page and phone dock. */
+export const DELIVEROO = SITE.delivery[0];
 
 /** 0 = Monday … 6 = Sunday. Times are 24-hour "HH:MM", London time. */
 export type Day = 0 | 1 | 2 | 3 | 4 | 5 | 6;

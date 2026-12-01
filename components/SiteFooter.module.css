@@ -65,6 +65,21 @@ a.small:hover {
   background-size: 100% 2px;
 }
 
+/* The Deliveroo line under Instagram: the icon sits on the text, the underline runs under the words only. */
+.order {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  background-position: 28px 100% !important;
+}
+
+.order img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
 .phone {
   font-family: var(--font-display), Georgia, serif;
   font-size: 26px;

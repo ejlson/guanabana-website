@@ -5,6 +5,7 @@ import { MenuTabs } from "@/components/MenuTabs";
 import s from "@/components/MenuPage.module.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { DELIVEROO } from "@/lib/site";
 import { DIET_LABEL, DRINKS, FAVOURITES, FOOD, MENU_NOTES, type MenuSection, PARTY, favouritePrice, menuPrice } from "@/lib/menu";
 
 export const metadata: Metadata = {
@@ -184,6 +185,10 @@ export default function MenuPage() {
                 <Leaf name="salmon" className={s.sprigD} w={72} rot={-42} />
               </span>
               <p className={s.key}>All meat halal · V vegetarian · VE vegan · Prices in pounds</p>
+              <a className={s.order} href={DELIVEROO.url}>
+                <img src={DELIVEROO.icon} alt="" aria-hidden="true" width={22} height={22} />
+                Order for delivery on {DELIVEROO.name}
+              </a>
             </div>
           }
           panels={[

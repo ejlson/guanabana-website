@@ -49,6 +49,32 @@
   color: var(--muted);
 }
 
+/* Order for delivery: a quiet link under the key, icon first. */
+.order {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target-min, 44px);
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.order:hover {
+  text-decoration-thickness: 2px;
+}
+
+.order img {
+  flex: none;
+  border-radius: 5px;
+}
+
 /* The leaf sprig beside the title, placed as on the board. */
 .sprig {
   position: absolute;
