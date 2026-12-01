@@ -109,7 +109,8 @@
 
 .archLeaves {
   position: absolute;
-  inset: auto 0 0;
+  /* Dropped a little below the photo's edge so the leaves hang off it. */
+  inset: auto 0 -22px;
   height: 0;
 }
 
