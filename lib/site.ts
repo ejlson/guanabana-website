@@ -17,6 +17,10 @@ export const SITE = {
   },
   phone: { display: "020 7485 1166", tel: "+442074851166" },
   email: { info: "info@guanabanarestaurant.com", bookings: "bookings@guanabanarestaurant.com" },
+  /** Where every "Book a table" button goes: the reservations page, so guests see the
+      booking terms first. Only that page links on to OpenTable (bookingUrl). */
+  bookPage: "/reservations",
+  /** OpenTable. Linked from the reservations page only. */
   bookingUrl:
     "https://www.opentable.co.uk/guanabana-reservations-london?restref=79453&lang=en-GB&ot_source=Restaurant%20website",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Guanabana+85+Kentish+Town+Rd+London+NW1+8NY",
@@ -62,7 +66,6 @@ export const NAV_LEFT = [
   { href: "/menu", label: "Menu" },
   { href: "/christmas", label: "Christmas" },
   { href: "/blog", label: "Blog" },
-  { href: "/reservations", label: "Reservations" },
 ] as const;
 export const NAV_RIGHT = [
   { href: "/gallery", label: "Gallery" },
@@ -73,7 +76,6 @@ export const NAV = [
   { href: "/menu", label: "Menu" },
   { href: "/christmas", label: "Christmas" },
   { href: "/blog", label: "Blog" },
-  { href: "/reservations", label: "Reservations" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact us" },
 ] as const;

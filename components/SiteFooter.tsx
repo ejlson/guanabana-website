@@ -15,7 +15,7 @@ export function SiteFooter() {
         <div className={s.brand}>
           <img className={s.word} src="/brand/guanabana-wordmark-cream.svg" alt="Guanabana" width={340} height={52} />
           <p className={s.blurb}>Oak smoked jerk, the weekend Island Roast and rum punch by the jug, on Kentish Town Road.</p>
-          <a className={btn.seed} href={SITE.bookingUrl}>
+          <a className={btn.seed} href={SITE.bookPage}>
             <Roll>Book a table</Roll>
             <Seed />
           </a>

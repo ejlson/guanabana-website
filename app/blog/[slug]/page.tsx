@@ -162,7 +162,7 @@ export default async function PostPage({ params }: Props) {
       <SiteFooter />
       <div className={s.bookBar}>
         <p className={s.bookBarText}>Hungry yet?</p>
-        <a className={btn.seed} href={SITE.bookingUrl}>
+        <a className={btn.seed} href={SITE.bookPage}>
           <Roll>Book a table</Roll>
           <Seed />
         </a>

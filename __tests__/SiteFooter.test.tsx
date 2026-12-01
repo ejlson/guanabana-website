@@ -33,7 +33,7 @@ describe("SiteFooter", () => {
   it("sends Book a table to OpenTable and reads its label once", () => {
     render(<SiteFooter />);
     const book = screen.getByRole("link", { name: "Book a table" });
-    expect(book).toHaveAttribute("href", SITE.bookingUrl);
+    expect(book).toHaveAttribute("href", SITE.bookPage);
     const copies = [...book.querySelectorAll('[aria-hidden="true"]')].filter((el) => el.tagName === "SPAN");
     expect(copies).toHaveLength(1);
   });

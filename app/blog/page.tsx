@@ -44,7 +44,7 @@ export default function BlogPage() {
               </div>
               <div className={s.ledeRow}>
                 <p className={s.lede}>Seasonal menus, the Island Roast and the people who drop in.</p>
-                <a className={`${btn.seed} ${s.book}`} href={SITE.bookingUrl}>
+                <a className={`${btn.seed} ${s.book}`} href={SITE.bookPage}>
                   <Roll>Book a table</Roll>
                   <Seed />
                 </a>

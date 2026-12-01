@@ -35,7 +35,7 @@ describe("Contact page", () => {
   it("lists the ways to reach us", () => {
     render(<ContactPage />);
     const ways = screen.getByRole("region", { name: "Ways to reach us" });
-    expect(within(ways).getByRole("link", { name: "Book a table on OpenTable" })).toHaveAttribute("href", SITE.bookingUrl);
+    expect(within(ways).getByRole("link", { name: "Reservations" })).toHaveAttribute("href", SITE.bookPage);
     expect(within(ways).getByRole("link", { name: SITE.phone.display })).toHaveAttribute("href", `tel:${SITE.phone.tel}`);
     expect(within(ways).getByRole("link", { name: SITE.email.bookings })).toHaveAttribute("href", `mailto:${SITE.email.bookings}`);
     expect(within(ways).getByRole("link", { name: SITE.email.info })).toHaveAttribute("href", `mailto:${SITE.email.info}`);

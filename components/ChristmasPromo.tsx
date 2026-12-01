@@ -426,17 +426,9 @@ export function ChristmasPromo() {
                 </p>
                 <span className={s.vine} aria-hidden="true" />
                 <div className={s.actions}>
-                  <a
-                    className={btn.seed}
-                    href={SITE.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a className={btn.seed} href={SITE.bookPage}>
                     <Roll>Book a table</Roll>
-                    <Seed />{" "}
-                    <span className="visually-hidden">
-                      on OpenTable (opens in a new tab)
-                    </span>
+                    <Seed />
                   </a>
                   <a className={s.link} href="/christmas">
                     <span>See the Christmas menu</span>

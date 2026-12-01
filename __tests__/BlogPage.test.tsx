@@ -158,7 +158,7 @@ describe("Blog page", () => {
     expect(within(screen.getByRole("main")).getByRole("link", { name: SITE.instagram.handle })).toHaveAttribute("href", SITE.instagram.url);
     const book = screen.getAllByRole("link", { name: "Book a table" });
     expect(book.length).toBeGreaterThan(0);
-    for (const b of book) expect(b).toHaveAttribute("href", SITE.bookingUrl);
+    for (const b of book) expect(b).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("has no duplicate ids, hides its decoration, and every image it uses exists", () => {
@@ -219,7 +219,7 @@ describe("Post pages", () => {
     expect(within(region).getByRole("link")).toHaveTextContent(next.title);
     const book = screen.getAllByRole("link", { name: "Book a table" });
     expect(book.length).toBeGreaterThan(0);
-    for (const b of book) expect(b).toHaveAttribute("href", SITE.bookingUrl);
+    for (const b of book) expect(b).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("renders links, bold text and lists from the body", async () => {

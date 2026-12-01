@@ -137,7 +137,7 @@ describe("Gallery page", () => {
     const main = screen.getByRole("main");
     const book = within(main).getAllByRole("link", { name: "Book a table" });
     expect(book).toHaveLength(2);
-    for (const a of book) expect(a).toHaveAttribute("href", SITE.bookingUrl);
+    for (const a of book) expect(a).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("puts the stamp in the food chapter and the closing button in the room chapter", () => {

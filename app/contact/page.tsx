@@ -143,8 +143,8 @@ export default function ContactPage() {
               <li className={s.row}>
                 <h3 className={s.rowLabel}>Book a table</h3>
                 <div>
-                  <a className={btn.seedSm} href={SITE.bookingUrl} aria-label="Book a table on OpenTable">
-                    <Roll>OpenTable</Roll>
+                  <a className={btn.seedSm} href={SITE.bookPage}>
+                    <Roll>Reservations</Roll>
                     <Seed />
                   </a>
                 </div>

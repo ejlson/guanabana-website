@@ -45,7 +45,7 @@ export function Hero() {
               </li>
             ))}
             <li>
-              <a className={btn.seedSm} href={SITE.bookingUrl}>
+              <a className={btn.seedSm} href={SITE.bookPage}>
                 <Roll>Book a table</Roll>
                 <Seed />
               </a>
@@ -88,7 +88,7 @@ export function Hero() {
                 halal, smoked over oak on Kentish Town Road since {SITE.since}
               </p>
               <div className={s.actions}>
-                <a className={btn.seed} href={SITE.bookingUrl}>
+                <a className={btn.seed} href={SITE.bookPage}>
                   <Roll>Book a table</Roll>
                   <Seed />
                 </a>

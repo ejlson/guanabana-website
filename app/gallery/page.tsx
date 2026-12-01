@@ -84,7 +84,7 @@ function TileView({ tile, chapter, n, first }: { tile: Tile; chapter: Chapter; n
     case "stamp":
       return (
         <div className={`${s.tile} ${s.print} ${area}`}>
-          <GalleryStamp href={SITE.bookingUrl} ringId={`stamp-ring-${chapter.id}`} />
+          <GalleryStamp href={SITE.bookPage} ringId={`stamp-ring-${chapter.id}`} />
         </div>
       );
     case "seal":
@@ -106,7 +106,7 @@ function TileView({ tile, chapter, n, first }: { tile: Tile; chapter: Chapter; n
       return (
         <div className={`${s.tile} ${s.note} ${s.toneCream} ${area}`}>
           <p className={s.noteTitle}>Come and see it for yourself</p>
-          <a className={btn.seed} href={SITE.bookingUrl}>
+          <a className={btn.seed} href={SITE.bookPage}>
             <Roll>Book a table</Roll>
             <Seed />
           </a>

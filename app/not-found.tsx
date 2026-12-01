@@ -16,7 +16,7 @@ export default function NotFound() {
       </p>
       <p className={s.links}>
         <a href="/">Go to the home page</a>
-        <a href={SITE.bookingUrl}>Book a table</a>
+        <a href={SITE.bookPage}>Book a table</a>
       </p>
     </main>
   );

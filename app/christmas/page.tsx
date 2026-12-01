@@ -87,7 +87,7 @@ export default function ChristmasPage() {
               <b>{CHRISTMAS.price}</b> <span>a head · {included}</span>
             </p>
             <div className={s.actions}>
-              <a className={btn.seed} href={SITE.bookingUrl}>
+              <a className={btn.seed} href={SITE.bookPage}>
                 <Roll>Book a table</Roll>
                 <Seed />
               </a>
@@ -139,7 +139,7 @@ export default function ChristmasPage() {
                 <a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
               </p>
               <div className={s.bookActions}>
-                <a className={btn.seed} href={SITE.bookingUrl}>
+                <a className={btn.seed} href={SITE.bookPage}>
                   <Roll>Book a table</Roll>
                   <Seed />
                 </a>

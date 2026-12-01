@@ -185,7 +185,7 @@ export default function MenuPage() {
                 <Leaf name="salmon" className={s.sprigD} w={72} rot={-42} />
               </span>
               <p className={s.key}>All meat halal · V vegetarian · VE vegan · Prices in pounds</p>
-              <a className={`${btn.seed} ${s.book}`} href={SITE.bookingUrl}>
+              <a className={`${btn.seed} ${s.book}`} href={SITE.bookPage}>
                 <Roll>Book a table</Roll>
                 <Seed />
               </a>

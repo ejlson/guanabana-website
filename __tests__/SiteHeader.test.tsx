@@ -72,7 +72,7 @@ describe("SiteHeader", () => {
     expect(banner.contains(toggle)).toBe(false);
     expect(banner.nextElementSibling).toContainElement(toggle);
     const dock = banner.nextElementSibling as HTMLElement;
-    expect(within(dock).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookingUrl);
+    expect(within(dock).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("marks no link when there is no current page", () => {
@@ -83,12 +83,12 @@ describe("SiteHeader", () => {
   it("sends Book a table to OpenTable and reads its label once", () => {
     render(<SiteHeader />);
     const banner = screen.getByRole("banner");
-    expect(within(banner).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookingUrl);
+    expect(within(banner).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookPage);
     // Two in the document: the header button and the phone dock's link, both to OpenTable.
     const all = screen.getAllByRole("link", { name: "Book a table" });
     expect(all).toHaveLength(2);
     expect(all.filter((el) => !banner.contains(el))).toHaveLength(1);
-    for (const link of all) expect(link).toHaveAttribute("href", SITE.bookingUrl);
+    for (const link of all) expect(link).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("keeps the Hero nav in step with the shared nav", () => {

@@ -44,7 +44,7 @@ describe("Christmas page", () => {
     const links = screen.getAllByRole("link", { name: "Book a table" });
     // Header, gift tag and How to book at least.
     expect(links.length).toBeGreaterThanOrEqual(3);
-    for (const l of links) expect(l).toHaveAttribute("href", SITE.bookingUrl);
+    for (const l of links) expect(l).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("shows the price and the welcome drink", () => {

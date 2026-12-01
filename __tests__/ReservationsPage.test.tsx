@@ -21,10 +21,12 @@ describe("Reservations page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Reservations");
   });
 
-  it("marks Reservations as the current page in the header", () => {
+  it("has no Reservations tab: the header's Book a table leads here", () => {
+    expect(SITE.bookPage).toBe("/reservations");
     render(<ReservationsPage />);
     const nav = screen.getByRole("navigation", { name: "Main" });
-    expect(within(nav).getByRole("link", { name: "Reservations" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).queryByRole("link", { name: "Reservations" })).toBeNull();
+    expect(within(nav).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", "/reservations");
   });
 
   it("books on OpenTable and gives the phone and both emails", () => {
@@ -74,6 +76,14 @@ describe("Reservations page", () => {
     for (const fact of ["no longer BYOB", "up to 6 people", "1 hour 30 minutes", "2 hours", "15 minutes late", "6 hours' notice", "3 to 4 weeks", "£25 a person", "£30 a person", "12.5%", "£25 for each missing guest", "£20 cake fee", "sparklers", "American Express", "refused service"]) {
       expect(all).toContain(fact);
     }
+  });
+
+  it("serves the allergy PDF from this site and redirects the old PDF address to it", () => {
+    expect(ALLERGY_PDF.startsWith("/")).toBe(true);
+    const pdf = readFileSync(join(process.cwd(), "public", ALLERGY_PDF));
+    expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+    const redirects = readFileSync(join(process.cwd(), "public/_redirects"), "utf8");
+    expect(redirects).toContain(`/s/Guanabana-Dishes.pdf ${ALLERGY_PDF} 301`);
   });
 
   it("redirects the old /bookings address here", () => {

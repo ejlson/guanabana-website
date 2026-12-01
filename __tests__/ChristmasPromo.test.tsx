@@ -319,10 +319,9 @@ describe("ChristmasPromo: the dialog", () => {
     expect(d).toHaveTextContent("Pre-order only.");
     expect(within(d).getByRole("img", { name: CHRISTMAS_PHOTO.alt })).toHaveAttribute("src", CHRISTMAS_PHOTO.src);
 
-    const book = within(d).getByRole("link", { name: "Book a table on OpenTable (opens in a new tab)" });
-    expect(book).toHaveAttribute("href", SITE.bookingUrl);
-    expect(book).toHaveAttribute("target", "_blank");
-    expect(book).toHaveAttribute("rel", "noopener noreferrer");
+    const book = within(d).getByRole("link", { name: "Book a table" });
+    expect(book).toHaveAttribute("href", SITE.bookPage);
+    expect(book).not.toHaveAttribute("target");
 
     expect(within(d).getByRole("link", { name: "See the Christmas menu" })).toHaveAttribute("href", "/christmas");
     expect(within(d).getByRole("link", { name: SITE.email.bookings })).toHaveAttribute(

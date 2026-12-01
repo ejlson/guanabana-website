@@ -38,7 +38,7 @@ describe("Menu page", () => {
     render(<MenuPage />);
     const nav = screen.getByRole("navigation", { name: "Main" });
     expect(within(nav).getByRole("link", { name: "Menu" })).toHaveAttribute("aria-current", "page");
-    expect(within(nav).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookingUrl);
+    expect(within(nav).getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("has Food, Drinks and Party tabs with Food open", () => {

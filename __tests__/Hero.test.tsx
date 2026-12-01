@@ -26,7 +26,7 @@ describe("Hero", () => {
     const all = screen.getAllByRole("link", { name: /book a table/i });
     // Header and hero CTA, plus the phone dock's plain link outside both.
     expect(all).toHaveLength(3);
-    for (const link of all) expect(link).toHaveAttribute("href", SITE.bookingUrl);
+    for (const link of all) expect(link).toHaveAttribute("href", SITE.bookPage);
     const book = withoutDock(all);
     expect(book).toHaveLength(2);
     expect(screen.getByRole("banner")).toContainElement(book[0]);
@@ -94,7 +94,7 @@ describe("Hero", () => {
     }
     const links = within(nav).getAllByRole("link");
     const names = links.slice(0, -1).map((a) => a.getAttribute("aria-label") ?? a.textContent?.trim());
-    expect(names).toEqual(["Menu", "Christmas", "Blog", "Reservations", "Guanabana home", "Gallery", "Contact us"]);
+    expect(names).toEqual(["Menu", "Christmas", "Blog", "Guanabana home", "Gallery", "Contact us"]);
     expect(links.at(-1)).toHaveAccessibleName("Book a table");
   });
 

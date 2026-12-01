@@ -299,7 +299,7 @@ export function MobileDock({ current }: { current?: string }) {
         <a className={s.food} href="/menu" aria-current={current === "/menu" ? "page" : undefined}>
           Menu
         </a>
-        <a className={s.book} href={SITE.bookingUrl}>
+        <a className={s.book} href={SITE.bookPage}>
           Book a table
         </a>
       </div>

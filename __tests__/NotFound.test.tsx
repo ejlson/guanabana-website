@@ -14,7 +14,7 @@ describe("404 page", () => {
   it("links home and to OpenTable", () => {
     render(<NotFound />);
     expect(screen.getByRole("link", { name: "Go to the home page" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookingUrl);
+    expect(screen.getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookPage);
   });
 
   it("offers the phone number as a tel: link", () => {

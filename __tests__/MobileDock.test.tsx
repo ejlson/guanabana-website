@@ -66,7 +66,7 @@ describe("MobileDock", () => {
     expect(btn).toHaveAttribute("aria-expanded", "false");
     expect(btn).toHaveAttribute("aria-controls", "site-sheet");
     expect(screen.getByRole("link", { name: "Menu" })).toHaveAttribute("href", "/menu");
-    expect(screen.getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookingUrl);
+    expect(screen.getByRole("link", { name: "Book a table" })).toHaveAttribute("href", SITE.bookPage);
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.getElementById("site-sheet")).toBeNull();
     expect(document.body.style.overflow).toBe("");

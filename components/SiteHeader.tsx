@@ -38,7 +38,7 @@ export function SiteHeader({ current }: { current?: string }) {
           <ul className={`${s.list} ${s.listEnd}`}>
             {NAV_RIGHT.map(link)}
             <li className={s.book}>
-              <a className={btn.seedSm} href={SITE.bookingUrl}>
+              <a className={btn.seedSm} href={SITE.bookPage}>
                 <Roll>Book a table</Roll>
                 <Seed />
               </a>

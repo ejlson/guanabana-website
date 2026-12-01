@@ -14,7 +14,7 @@ Design system: Guanabana Design System. Graphics: Guanabana Website Graphics.
 | Old blog posts | The four Squarespace posts are kept as a local archive so nothing is lost; old URLs redirect to the new ones. They can move into Sanity later |
 | Content | Imported from the current site and the August 2026 printed menu; placeholder images where there is no photo |
 | Christmas | A banner on the home page, not a pop-up. Dismissible, links to `/christmas`, hides itself after 26 December |
-| Book a table | A primary button in the header on every page, linking to OpenTable (restref 79453), plus booking sections on Home and Contact |
+| Book a table | A primary button in the header on every page, plus booking sections on Home and Contact. Every one goes to `/reservations` (no nav tab of its own), so guests see the booking terms first; only that page links to OpenTable (restref 79453). Decided 1 Dec 2026 |
 
 ## Pages
 
