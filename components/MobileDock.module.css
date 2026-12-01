@@ -25,13 +25,13 @@
 
 .dock {
   position: fixed;
-  left: 16px;
-  right: 16px;
+  left: 32px;
+  right: 32px;
   bottom: var(--dock-gap);
   z-index: 45;
   display: flex;
   gap: 6px;
-  max-width: 440px;
+  max-width: 340px;
   height: var(--dock-h);
   margin-inline: auto;
   padding: 6px;
