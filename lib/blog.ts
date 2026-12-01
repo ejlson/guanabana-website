@@ -144,10 +144,13 @@ const host = (url?: string) => {
 };
 const VIDEO_HOSTS: Record<string, string> = { "tiktok.com": "TikTok", "youtube.com": "YouTube", "youtu.be": "YouTube" };
 
+/** Whether the post points at a video (TikTok, YouTube) rather than a page. */
+export const isVideo = (post: Post) => post.kind !== "ours" && Boolean(VIDEO_HOSTS[host(post.url)]);
+
 /** The label a post is filed under: its category, or "Video" for a link to a video. */
 export function postCategory(post: Post): string {
   if (post.category) return post.category;
-  if (post.kind !== "ours" && VIDEO_HOSTS[host(post.url)]) return "Video";
+  if (isVideo(post)) return "Video";
   return post.kind === "press" ? "Press" : "News";
 }
 
@@ -161,3 +164,32 @@ export function postCta(post: Post): { label: string; external: boolean } {
 
 /** Posters (much wider than tall) are shown whole on a leaf ground; photos fill their frame. */
 export const isPoster = (post: Post) => post.image.width / post.image.height > 1.5;
+
+/** Minutes to read a post's body at 200 words a minute, at least one. */
+export function readMinutes(blocks: Block[]): number {
+  const text = blocks
+    .map((b) => {
+      switch (b.t) {
+        case "p":
+          return b.spans.map((sp) => sp.text).join("");
+        case "h2":
+        case "quote":
+          return b.text;
+        case "ul":
+        case "ol":
+          return b.items.map((item) => item.map((sp) => sp.text).join("")).join(" ");
+        case "img":
+          return b.caption ?? "";
+      }
+    })
+    .join(" ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+/** The story after this one in the list (older), wrapping to the newest; none when it is the only one. */
+export function nextPost(slug: string): Post | undefined {
+  const i = PAGED_POSTS.findIndex((post) => post.slug === slug);
+  if (i < 0 || PAGED_POSTS.length < 2) return undefined;
+  return PAGED_POSTS[(i + 1) % PAGED_POSTS.length];
+}
