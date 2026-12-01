@@ -587,6 +587,11 @@
     gap: 2px;
   }
 
+  /* Small enough that the bookings address stays on one line down to 320px. */
+  .contactList a {
+    font-size: clamp(15px, 4.7vw, 18px);
+  }
+
   .ticket {
     padding: 34px 24px 24px;
     transform: none;

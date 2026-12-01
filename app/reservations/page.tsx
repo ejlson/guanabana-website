@@ -52,8 +52,8 @@ export default function ReservationsPage() {
               reservation you agree to them.
             </p>
             <div className={s.bookRow}>
-              <a className={btn.seed} href={SITE.bookingUrl} aria-label="Book a table on OpenTable">
-                <Roll>Book a table</Roll>
+              <a className={btn.seed} href={SITE.bookingUrl}>
+                <Roll>Book on OpenTable</Roll>
                 <Seed />
               </a>
               <p className={s.orCall}>
@@ -203,8 +203,8 @@ export default function ReservationsPage() {
               <br />
               <a href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
             </p>
-            <a className={btn.seed} href={SITE.bookingUrl} aria-label="Book a table on OpenTable">
-              <Roll>Book a table</Roll>
+            <a className={btn.seed} href={SITE.bookingUrl}>
+              <Roll>Book on OpenTable</Roll>
               <Seed />
             </a>
             <p className={s.welcome}>We look forward to welcoming you.</p>

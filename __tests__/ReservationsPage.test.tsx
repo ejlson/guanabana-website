@@ -32,8 +32,8 @@ describe("Reservations page", () => {
   it("books on OpenTable and gives the phone and both emails", () => {
     render(<ReservationsPage />);
     const main = screen.getByRole("main");
-    const book = within(main).getAllByRole("link", { name: "Book a table on OpenTable" });
-    expect(book.length).toBeGreaterThan(0);
+    const book = within(main).getAllByRole("link", { name: "Book on OpenTable" });
+    expect(book).toHaveLength(2);
     for (const a of book) expect(a).toHaveAttribute("href", SITE.bookingUrl);
     expect(within(main).getAllByRole("link", { name: SITE.phone.display })[0]).toHaveAttribute("href", `tel:${SITE.phone.tel}`);
     expect(within(main).getAllByRole("link", { name: SITE.email.bookings })[0]).toHaveAttribute("href", `mailto:${SITE.email.bookings}`);
