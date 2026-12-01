@@ -15,8 +15,9 @@ export const RESERVATION_HOURS = [
   { days: "Bank holiday Monday", hours: "17:00 – 21:00" },
 ] as const;
 
-/** The allergen chart, still on the old site. ⚠️ Move the PDF into public/ before the old site goes. */
-export const ALLERGY_PDF = "https://www.guanabanarestaurant.com/s/Guanabana-Dishes.pdf";
+/** The allergen chart (Alert65 summary, reviewed 17 Feb 2024), copied from the old site's
+    /s/Guanabana-Dishes.pdf, which redirects here. ⚠️ Replace it when the chart is next reviewed. */
+export const ALLERGY_PDF = "/guanabana-allergens.pdf";
 
 /** The numbers people most need, as stamps above the terms. */
 export const AT_A_GLANCE = [
